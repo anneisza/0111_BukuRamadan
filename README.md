@@ -15,8 +15,11 @@
 | Konfigurasi Permission & Network | `e5591a9` | Penambahan izin INTERNET dan CAMERA di AndroidManifest, serta penggunaan cleartext traffic untuk development lokal. |
 | Resource Dasar | `f4a2663` | Pembuatan `strings.xml` untuk menampung label, judul layar, dan pesan error agar rapi dan mudah digunakan ulang. |
 
-### Pertemuan 11
-(menyusul)
+### Pertemuan 11 (2 Desember 2026 - 8 Desember 2026)
+
+| Nama Pekerjaan | Hash Commit | Deskripsi |
+| :--- | :--- | :--- |
+| Model & DTO | `1e66fff` | Membuat model `User` dan DTO autentikasi (Register, Login, AuthResponse) untuk menampung data dari API. |
 
 ### Pertemuan 12
 (menyusul)
