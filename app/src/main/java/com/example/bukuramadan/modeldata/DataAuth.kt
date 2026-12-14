@@ -1,4 +1,4 @@
-package com.example.bukuramadan.model
+package com.example.bukuramadan.modeldata
 
 data class User(
     val id: Int,
