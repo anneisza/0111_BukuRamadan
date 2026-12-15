@@ -36,4 +36,9 @@
     <string name="err_username_pendek">Nama pengguna minimal 3 karakter</string>
     <string name="err_username_panjang">Nama pengguna maksimal 50 karakter</string>
     <string name="err_username_spasi">Nama pengguna tidak boleh mengandung spasi</string>
+
+    <string name="hasil_api_gagal">Respons kosong dari server</string>
+    <string name="galat_tidak_diketahui">Terjadi kesalahan pada server</string>
+    <string name="gagal_terhubung_server">Gagal terhubung ke server, periksa koneksi internet</string>
+    <string name="kesalahan_sistem">Terjadi kesalahan tak terduga</string>
 </resources>
