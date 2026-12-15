@@ -1,14 +1,39 @@
 <resources>
     <string name="app_name">BukuRamadan</string>
-    <string name="login">Masuk</string>
-    <string name="register">Daftar</string>
-    <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="nama">Nama</string>
-    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
-    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
-    <string name="loading">Memuat...</string>
-    <string name="error_koneksi">Tidak bisa terhubung ke server</string>
-    <string name="beranda">Beranda</string>
-    <string name="logout">Keluar</string>
+
+    <!-- Auth -->
+    <string name="register_title">Daftar</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Kata sandi</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_username">Nama pengguna</string>
+    <string name="hint_email">Masukkan email</string>
+    <string name="hint_password">Masukkan kata sandi</string>
+    <string name="hint_nama">Masukkan nama lengkap</string>
+    <string name="hint_username">Masukkan nama pengguna</string>
+    <string name="btn_register">Daftar</string>
+    <string name="link_to_login">Saya sudah punya akun</string>
+    <string name="desc_tampil_sandi">Tampilkan kata sandi</string>
+    <string name="desc_sembunyi_sandi">Sembunyikan kata sandi</string>
+
+    <!-- Dialog -->
+    <string name="alert_title">Data belum valid</string>
+    <string name="alert_message">Periksa kembali isian, lalu coba lagi.</string>
+    <string name="btn_ok">OK</string>
+    <string name="register_berhasil_title">Registrasi berhasil</string>
+    <string name="register_berhasil_message">Akun berhasil dibuat. Silakan masuk.</string>
+
+    <!-- Error validasi -->
+    <string name="err_email_kosong">Email tidak boleh kosong</string>
+    <string name="err_email_format">Format email tidak valid</string>
+    <string name="err_email_panjang">Email maksimal 150 karakter</string>
+    <string name="err_password_kosong">Kata sandi tidak boleh kosong</string>
+    <string name="err_password_pendek">Kata sandi minimal 6 karakter</string>
+    <string name="err_nama_kosong">Nama tidak boleh kosong</string>
+    <string name="err_nama_pendek">Nama minimal 2 karakter</string>
+    <string name="err_nama_panjang">Nama maksimal 100 karakter</string>
+    <string name="err_username_kosong">Nama pengguna tidak boleh kosong</string>
+    <string name="err_username_pendek">Nama pengguna minimal 3 karakter</string>
+    <string name="err_username_panjang">Nama pengguna maksimal 50 karakter</string>
+    <string name="err_username_spasi">Nama pengguna tidak boleh mengandung spasi</string>
 </resources>
