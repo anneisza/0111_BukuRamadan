@@ -34,8 +34,11 @@ fun KolomTeks(
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     errorRes: Int? = null,
+    bantuan: String? = null,
+    prefix: String? = null,
     tipeKeyboard: KeyboardType = KeyboardType.Text,
-    sandi: Boolean = false
+    sandi: Boolean = false,
+    barisMin: Int = 1
 ) {
     var tampilSandi by remember { mutableStateOf(false) }
 
@@ -53,6 +56,19 @@ fun KolomTeks(
             }
         }
     } else null
+    val teksBantu: (@Composable () -> Unit)? = when {
+        errorRes != null -> {
+            { Text(stringResource(errorRes)) }
+        }
+        bantuan != null -> {
+            { Text(bantuan) }
+        }
+        else -> null
+    }
+
+    val teksPrefix: (@Composable () -> Unit)? = if (prefix != null) {
+        { Text(prefix) }
+    }else null
 
     Column(modifier) {
         Text(
@@ -64,9 +80,11 @@ fun KolomTeks(
             value = nilai,
             onValueChange = onNilaiBerubah,
             placeholder = placeholder?.let { { Text(it) } },
+            prefix = teksPrefix,
             isError = errorRes != null,
-            supportingText = errorRes?.let { { Text(stringResource(it)) } },
-            singleLine = true,
+            supportingText = teksBantu,
+            singleLine = barisMin == 1,
+            minLines = barisMin,
             shape = RoundedCornerShape(16.dp),
             visualTransformation = if (sandi && !tampilSandi) PasswordVisualTransformation()
             else VisualTransformation.None,

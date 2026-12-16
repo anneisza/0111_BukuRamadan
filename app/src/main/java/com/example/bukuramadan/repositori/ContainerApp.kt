@@ -10,22 +10,25 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
+import com.example.bukuramadan.apiservice.ServiceApiAmalan
 
 interface ContainerApp {
     val tokenManager: TokenManager
     val repositoryAuth: RepositoryAuth
     val repositoryProfil: RepositoryProfil
+    val repositoryAmalan: RepositoryAmalan
 }
 
 class DefaultContainerApp(private  val context: Context) : ContainerApp {
     // HP fisik: ganti dengan IP laptop (contoh 192.168.1.5). Emulator: 10.0.2.2
-    private val baseUrl = "http://10.112.33.81:1709/"
+    private val baseUrl = "http://10.112.33.220:1709/"
 
     override val tokenManager = TokenManager(context)
 
     private val json = Json {
         ignoreUnknownKeys = true
         isLenient = true
+        encodeDefaults = true
     }
 
     private val logging = HttpLoggingInterceptor().apply {
@@ -65,11 +68,19 @@ class DefaultContainerApp(private  val context: Context) : ContainerApp {
         retrofit.create(ServiceApiProfil::class.java)
     }
 
+    private val serviceAmalan: ServiceApiAmalan by lazy {
+        retrofit.create(ServiceApiAmalan::class.java)
+    }
+
     override val repositoryAuth: RepositoryAuth by lazy {
         RepositoryAuth(context,serviceAuth, tokenManager)
     }
 
     override val repositoryProfil: RepositoryProfil by lazy {
         RepositoryProfil(context, serviceProfil)
+    }
+
+    override val repositoryAmalan: RepositoryAmalan by lazy {
+        RepositoryAmalan(context,serviceAmalan)
     }
 }

@@ -41,6 +41,7 @@
     <string name="galat_tidak_diketahui">Terjadi kesalahan pada server</string>
     <string name="gagal_terhubung_server">Gagal terhubung ke server, periksa koneksi internet</string>
     <string name="kesalahan_sistem">Terjadi kesalahan tak terduga</string>
+    <string name="umum">umum</string>
 
     <!-- Login -->
     <string name="login_title">Masuk</string>
@@ -66,4 +67,40 @@
     <string name="desc_profil">Profil</string>
     <string name="desc_logo">Logo BukuRamadan, kembali ke Beranda</string>
     <string name="msg_menyusul">%1$s (menyusul)</string>
+
+    <!-- Umum (dipakai semua modul) -->
+    <string name="label_tanggal">Tanggal</string>
+    <string name="hint_tanggal">Pilih tanggal</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_pilih">Pilih</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_batal">Batal</string>
+    <string name="btn_coba_lagi">Coba lagi</string>
+    <string name="dialog_hapus_title">Hapus data?</string>
+    <string name="dialog_hapus_message">Data tidak bisa dikembalikan.</string>
+    <string name="msg_kosong">Belum ada data</string>
+    <string name="desc_kembali">Kembali</string>
+    <string name="desc_tambah">Tambah</string>
+    <string name="desc_edit">Edit</string>
+    <string name="desc_hapus">Hapus</string>
+    <string name="desc_cari">Cari</string>
+    <string name="desc_pilih_tanggal">Pilih tanggal</string>
+    <string name="err_tanggal_kosong">Tanggal wajib diisi</string>
+    <string name="err_tanggal_masa_depan">Tanggal tidak boleh melebihi hari ini</string>
+
+    <!-- Amalan -->
+    <string name="title_tambah_amalan">Tambah Amalan</string>
+    <string name="title_edit_amalan">Edit Amalan</string>
+    <string name="hint_cari_amalan">Cari nama amalan</string>
+    <string name="label_kategori">Kategori *</string>
+    <string name="label_nama_amalan">Nama amalan *</string>
+    <string name="hint_nama_amalan">Contoh: Menyapu masjid</string>
+    <string name="label_keterangan">Keterangan (opsional)</string>
+    <string name="hint_keterangan">Tulis keterangan singkat…</string>
+    <string name="label_nominal">Nominal infak (opsional)</string>
+    <string name="hint_nominal">10000</string>
+    <string name="bantuan_nominal">Nominal hanya ditampilkan untuk kategori Infak.</string>
+    <string name="err_nama_amalan_kosong">Nama amalan wajib diisi untuk Kegiatan Positif</string>
+    <string name="err_nama_amalan_panjang">Nama amalan maksimal 150 karakter</string>
+    <string name="err_nominal_besar">Nominal maksimal 10 digit</string>
 </resources>

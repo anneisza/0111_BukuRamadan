@@ -2,6 +2,7 @@ package com.example.bukuramadan.repositori
 
 import android.content.Context
 import com.example.bukuramadan.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import retrofit2.Response
@@ -13,12 +14,12 @@ sealed class HasilApi<out T> {
     data class Gagal(
         val pesan: String,
         val kode: Int = 0,
-        val galatField: Map<String, String> = emptyMap()
+        val galatField: Map<String, List<String>> = emptyMap()
     ) : HasilApi<Nothing>() {
         val tokenTidakValid: Boolean get() = kode == 401
 
         val pesanLengkap: String
-            get() = if (galatField.isEmpty()) pesan else galatField.values.joinToString("\n")
+            get() = galatField.values.flatten().distinct().joinToString("\n").ifBlank { pesan }
     }
 }
 
@@ -50,12 +51,12 @@ suspend fun <T> panggilApi(
             HasilApi.Gagal(
                 pesan = galat?.message ?: context.getString(R.string.galat_tidak_diketahui),
                 kode = res.code(),
-                galatField = galat?.errors
-                    ?.filter { it.field.isNotBlank() }
-                    ?.associate { it.field to it.message }
-                    .orEmpty()
+                galatField = galat?.errors.orEmpty()
+                    .groupBy({ it.field.ifBlank { context.getString(R.string.umum) } }, { it.message })
             )
         }
+    } catch (e: CancellationException){
+        throw e
     } catch (e: IOException) {
         HasilApi.Gagal(context.getString(R.string.gagal_terhubung_server))
     } catch (e: Exception) {

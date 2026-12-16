@@ -28,7 +28,13 @@ import com.example.bukuramadan.uicontroller.route.DestinasiTilawah
 import com.example.bukuramadan.view.komponen.BottomBarUtama
 import com.example.bukuramadan.view.komponen.HalamanSementara
 import com.example.bukuramadan.view.komponen.TopBarUtama
-
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.bukuramadan.uicontroller.route.DestinasiAmalanEdit
+import com.example.bukuramadan.uicontroller.route.DestinasiAmalanEntry
+import com.example.bukuramadan.view.amalan.HalamanAmalanEdit
+import com.example.bukuramadan.view.amalan.HalamanAmalanEntry
+import com.example.bukuramadan.view.amalan.HalamanAmalanHome
 @Composable
 fun PetaNavigasi(
     startDestination: String,
@@ -42,6 +48,9 @@ fun PetaNavigasi(
     val tampilProfil = rute != null &&
             rute != DestinasiProfil.route &&
             !rute.startsWith(DestinasiProfil.route + "/")
+    val keLogin: () -> Unit = {
+        navController.navigate(DestinasiLogin.route) { popUpTo(0) { inclusive = true } }
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -121,7 +130,28 @@ fun PetaNavigasi(
                 HalamanSementara(stringResource(DestinasiTilawah.titleRes))
             }
             composable(DestinasiAmalan.route) {
-                HalamanSementara(stringResource(DestinasiAmalan.titleRes))
+                HalamanAmalanHome(
+                    onTambah = { navController.navigate(DestinasiAmalanEntry.route) },
+                    onEdit = { id -> navController.navigate(DestinasiAmalanEdit.buatRoute(id)) },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(DestinasiAmalanEntry.route) {
+                HalamanAmalanEntry(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(
+                route = DestinasiAmalanEdit.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiAmalanEdit.ID_ARG) { type = NavType.IntType })
+            ) {
+                HalamanAmalanEdit(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
             }
             composable(DestinasiRekap.route) {
                 HalamanSementara(stringResource(DestinasiRekap.titleRes))
