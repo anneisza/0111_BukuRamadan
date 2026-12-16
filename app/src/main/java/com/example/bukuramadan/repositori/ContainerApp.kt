@@ -19,7 +19,7 @@ interface ContainerApp {
 
 class DefaultContainerApp(private  val context: Context) : ContainerApp {
     // HP fisik: ganti dengan IP laptop (contoh 192.168.1.5). Emulator: 10.0.2.2
-    private val baseUrl = "http://10.112.33.76:1709/"
+    private val baseUrl = "http://10.112.33.81:1709/"
 
     override val tokenManager = TokenManager(context)
 

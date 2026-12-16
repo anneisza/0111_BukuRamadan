@@ -55,4 +55,15 @@
     <string name="salam_beranda">Assalamu\'alaikum, %1$s!</string>
     <string name="btn_logout">Keluar</string>
     <string name="btn_tes_sesi">Tes sesi (sementara)</string>
+
+    <!-- Kerangka UI -->
+    <string name="title_puasa_salat">Puasa &amp; Salat</string>
+    <string name="title_ceramah">Ceramah</string>
+    <string name="title_tilawah">Tilawah</string>
+    <string name="title_amalan">Amalan</string>
+    <string name="title_rekap">Rekap Ibadah</string>
+    <string name="title_profil">Profil</string>
+    <string name="desc_profil">Profil</string>
+    <string name="desc_logo">Logo BukuRamadan, kembali ke Beranda</string>
+    <string name="msg_menyusul">%1$s (menyusul)</string>
 </resources>

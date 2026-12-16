@@ -1,47 +1,135 @@
 package com.example.bukuramadan.uicontroller
 
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.bukuramadan.uicontroller.route.DestinasiBeranda
-import com.example.bukuramadan.uicontroller.route.DestinasiLogin
-import com.example.bukuramadan.uicontroller.route.DestinasiRegister
 import com.example.bukuramadan.view.auth.HalamanLogin
 import com.example.bukuramadan.view.auth.HalamanRegister
 import com.example.bukuramadan.view.beranda.HalamanBeranda
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavHostController
+import com.example.bukuramadan.uicontroller.route.DestinasiAmalan
+import com.example.bukuramadan.uicontroller.route.DestinasiBeranda
+import com.example.bukuramadan.uicontroller.route.DestinasiCeramah
+import com.example.bukuramadan.uicontroller.route.DestinasiLogin
+import com.example.bukuramadan.uicontroller.route.DestinasiProfil
+import com.example.bukuramadan.uicontroller.route.DestinasiPuasaSalat
+import com.example.bukuramadan.uicontroller.route.DestinasiRegister
+import com.example.bukuramadan.uicontroller.route.DestinasiRekap
+import com.example.bukuramadan.uicontroller.route.DestinasiTilawah
+import com.example.bukuramadan.view.komponen.BottomBarUtama
+import com.example.bukuramadan.view.komponen.HalamanSementara
+import com.example.bukuramadan.view.komponen.TopBarUtama
 
 @Composable
 fun PetaNavigasi(
     startDestination: String,
     navController: NavHostController = rememberNavController()
-) {
-    NavHost(navController = navController, startDestination = startDestination) {
-        composable(DestinasiLogin.route) {
-            HalamanLogin(
-                onLoginBerhasil = {
-                    navController.navigate(DestinasiBeranda.route) {
-                        popUpTo(DestinasiLogin.route) { inclusive = true }
+) { val entriSekarang by navController.currentBackStackEntryAsState()
+    val rute = entriSekarang?.destination?.route
+
+    val tampilBar = rute != null &&
+            rute != DestinasiLogin.route &&
+            rute != DestinasiRegister.route
+    val tampilProfil = rute != null &&
+            rute != DestinasiProfil.route &&
+            !rute.startsWith(DestinasiProfil.route + "/")
+
+    Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        topBar = {
+            if (tampilBar) {
+                TopBarUtama(
+                    tampilProfil = tampilProfil,
+                    onLogo = {
+                        navController.navigate(DestinasiBeranda.route) {
+                            popUpTo(DestinasiBeranda.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                    onProfil = {
+                        navController.navigate(DestinasiProfil.route) {
+                            launchSingleTop = true
+                        }
                     }
-                },
-                onKeRegister = { navController.navigate(DestinasiRegister.route) }
-            )
-        }
-        composable(DestinasiRegister.route) {
-            HalamanRegister(
-                onRegisterBerhasil = { navController.popBackStack() },
-                onKeLogin = { navController.popBackStack() }
-            )
-        }
-        composable(DestinasiBeranda.route) {
-            HalamanBeranda(
-                onKeLogin = {
-                    navController.navigate(DestinasiLogin.route) {
-                        popUpTo(0) { inclusive = true }
+                )
+            }
+        },
+        bottomBar = {
+            if (tampilBar) {
+                BottomBarUtama(
+                    ruteSekarang = rute,
+                    onPilih = { tujuan ->
+                        navController.navigate(tujuan) {
+                            popUpTo(DestinasiBeranda.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
-                }
-            )
+                )
+            }
+        }
+    ){ padding ->
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+        ) {
+            composable(DestinasiLogin.route) {
+                HalamanLogin(
+                    onLoginBerhasil = {
+                        navController.navigate(DestinasiBeranda.route) {
+                            popUpTo(DestinasiLogin.route) { inclusive = true }
+                        }
+                    },
+                    onKeRegister = { navController.navigate(DestinasiRegister.route) }
+                )
+            }
+            composable(DestinasiRegister.route) {
+                HalamanRegister(
+                    onRegisterBerhasil = { navController.popBackStack() },
+                    onKeLogin = { navController.popBackStack() }
+                )
+            }
+            composable(DestinasiBeranda.route) {
+                HalamanBeranda(
+                    onKeLogin = {
+                        navController.navigate(DestinasiLogin.route) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
+            composable(DestinasiPuasaSalat.route) {
+                HalamanSementara(stringResource(DestinasiPuasaSalat.titleRes))
+            }
+            composable(DestinasiCeramah.route) {
+                HalamanSementara(stringResource(DestinasiCeramah.titleRes))
+            }
+            composable(DestinasiTilawah.route) {
+                HalamanSementara(stringResource(DestinasiTilawah.titleRes))
+            }
+            composable(DestinasiAmalan.route) {
+                HalamanSementara(stringResource(DestinasiAmalan.titleRes))
+            }
+            composable(DestinasiRekap.route) {
+                HalamanSementara(stringResource(DestinasiRekap.titleRes))
+            }
+            composable(DestinasiProfil.route) {
+                HalamanSementara(stringResource(DestinasiProfil.titleRes))
+            }
+
         }
     }
 }
