@@ -41,4 +41,18 @@
     <string name="galat_tidak_diketahui">Terjadi kesalahan pada server</string>
     <string name="gagal_terhubung_server">Gagal terhubung ke server, periksa koneksi internet</string>
     <string name="kesalahan_sistem">Terjadi kesalahan tak terduga</string>
+
+    <!-- Login -->
+    <string name="login_title">Masuk</string>
+    <string name="label_identifier">Email/nama pengguna</string>
+    <string name="hint_identifier">Masukkan email/nama pengguna</string>
+    <string name="btn_login">Masuk</string>
+    <string name="link_to_register">Buat akun baru</string>
+    <string name="err_identifier_kosong">Email atau nama pengguna tidak boleh kosong</string>
+
+    <!-- Beranda sementara -->
+    <string name="title_beranda">Beranda</string>
+    <string name="salam_beranda">Assalamu\'alaikum, %1$s!</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="btn_tes_sesi">Tes sesi (sementara)</string>
 </resources>

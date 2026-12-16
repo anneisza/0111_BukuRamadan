@@ -31,4 +31,10 @@ object ValidasiAuth {
         v.trim().any { it.isWhitespace() } -> R.string.err_username_spasi
         else -> null
     }
+
+    fun identifier(v: String): Int? =
+        if (v.isBlank()) R.string.err_identifier_kosong else null
+
+    fun passwordLogin(v: String): Int? =
+        if (v.isEmpty()) R.string.err_password_kosong else null
 }

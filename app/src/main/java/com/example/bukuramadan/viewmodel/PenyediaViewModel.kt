@@ -5,13 +5,20 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.bukuramadan.AplikasiBukuRamadan
+import com.example.bukuramadan.viewmodel.auth.LoginViewModel
 import com.example.bukuramadan.viewmodel.auth.RegisterViewModel
+import com.example.bukuramadan.viewmodel.beranda.BerandaViewModel
 
 fun CreationExtras.aplikasiBukuRamadan(): AplikasiBukuRamadan =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiBukuRamadan
 
 object PenyediaViewModel {
     val Factory = viewModelFactory {
+        initializer { LoginViewModel(aplikasiBukuRamadan().container.repositoryAuth) }
         initializer { RegisterViewModel(aplikasiBukuRamadan().container.repositoryAuth) }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            BerandaViewModel(c.repositoryAuth, c.repositoryProfil)
+        }
     }
 }

@@ -24,3 +24,28 @@ data class RegisterResponse(
     val message: String? = null,
     val data: UserData? = null
 )
+
+@Serializable
+data class LoginRequest(
+    val identifier: String,
+    val password: String
+)
+
+@Serializable
+data class LoginResponse(
+    val message: String? = null,
+    val accessToken: String? = null,
+    val refreshToken: String? = null,
+    val data: UserData? = null
+)
+
+@Serializable
+data class RefreshRequest(
+    val refreshToken: String
+)
+
+@Serializable
+data class RefreshResponse(
+    val message: String? = null,
+    val accessToken: String? = null
+)
