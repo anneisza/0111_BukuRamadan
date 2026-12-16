@@ -11,12 +11,14 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 import com.example.bukuramadan.apiservice.ServiceApiAmalan
+import com.example.bukuramadan.apiservice.ServiceApiTilawah
 
 interface ContainerApp {
     val tokenManager: TokenManager
     val repositoryAuth: RepositoryAuth
     val repositoryProfil: RepositoryProfil
     val repositoryAmalan: RepositoryAmalan
+    val repositoryTilawah: RepositoryTilawah
 }
 
 class DefaultContainerApp(private  val context: Context) : ContainerApp {
@@ -72,6 +74,10 @@ class DefaultContainerApp(private  val context: Context) : ContainerApp {
         retrofit.create(ServiceApiAmalan::class.java)
     }
 
+    private val serviceTilawah: ServiceApiTilawah by lazy {
+        retrofit.create(ServiceApiTilawah::class.java)
+    }
+
     override val repositoryAuth: RepositoryAuth by lazy {
         RepositoryAuth(context,serviceAuth, tokenManager)
     }
@@ -82,5 +88,9 @@ class DefaultContainerApp(private  val context: Context) : ContainerApp {
 
     override val repositoryAmalan: RepositoryAmalan by lazy {
         RepositoryAmalan(context,serviceAmalan)
+    }
+
+    override val repositoryTilawah: RepositoryTilawah by lazy {
+        RepositoryTilawah(context, serviceTilawah)
     }
 }

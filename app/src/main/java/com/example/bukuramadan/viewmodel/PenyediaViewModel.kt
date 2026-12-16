@@ -12,6 +12,9 @@ import com.example.bukuramadan.viewmodel.amalan.AmalanHomeViewModel
 import com.example.bukuramadan.viewmodel.auth.LoginViewModel
 import com.example.bukuramadan.viewmodel.auth.RegisterViewModel
 import com.example.bukuramadan.viewmodel.beranda.BerandaViewModel
+import com.example.bukuramadan.viewmodel.tilawah.TilawahEditViewModel
+import com.example.bukuramadan.viewmodel.tilawah.TilawahEntryViewModel
+import com.example.bukuramadan.viewmodel.tilawah.TilawahHomeViewModel
 
 fun CreationExtras.aplikasiBukuRamadan(): AplikasiBukuRamadan =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiBukuRamadan
@@ -35,6 +38,18 @@ object PenyediaViewModel {
         initializer {
             val c = aplikasiBukuRamadan().container
             AmalanEditViewModel(this.createSavedStateHandle(), c.repositoryAmalan, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            TilawahHomeViewModel(c.repositoryTilawah, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            TilawahEntryViewModel(c.repositoryTilawah, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            TilawahEditViewModel(this.createSavedStateHandle(), c.repositoryTilawah, c.repositoryAuth)
         }
     }
 }

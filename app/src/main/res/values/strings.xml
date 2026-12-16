@@ -103,4 +103,37 @@
     <string name="err_nama_amalan_kosong">Nama amalan wajib diisi untuk Kegiatan Positif</string>
     <string name="err_nama_amalan_panjang">Nama amalan maksimal 150 karakter</string>
     <string name="err_nominal_besar">Nominal maksimal 10 digit</string>
+
+    <!-- Tilawah -->
+    <string name="title_tambah_tilawah">Tambah Tilawah</string>
+    <string name="title_edit_tilawah">Edit Tilawah</string>
+    <string name="hint_cari_tilawah">Cari surah/hari</string>
+    <string name="label_catatan_bacaan">Catatan bacaan</string>
+    <string name="jumlah_catatan">%1$d catatan</string>
+    <string name="label_surah">Surah *</string>
+    <string name="hint_surah">Contoh: An-Naba</string>
+    <string name="label_catat_berdasarkan">Catat berdasarkan</string>
+    <string name="bantuan_pilih_range">Pilih Ayat atau Halaman agar bacaan tidak dihitung dua kali.</string>
+    <string name="label_ayat_awal">Ayat awal *</string>
+    <string name="label_ayat_akhir">Ayat akhir *</string>
+    <string name="label_halaman_awal">Halaman awal *</string>
+    <string name="label_halaman_akhir">Halaman akhir *</string>
+    <string name="bantuan_rentang_ayat">Ayat akhir harus sama atau lebih besar dari ayat awal.</string>
+    <string name="bantuan_jumlah_ayat">%1$d ayat · Ayat akhir harus sama atau lebih besar dari ayat awal.</string>
+    <string name="bantuan_rentang_halaman">Halaman 1 sampai 604. Halaman akhir harus sama atau lebih besar dari halaman awal.</string>
+    <string name="bantuan_jumlah_halaman">%1$d halaman · Halaman akhir harus sama atau lebih besar dari halaman awal.</string>
+    <string name="label_catatan">Catatan (opsional)</string>
+    <string name="hint_catatan">Tulis catatan tilawah…</string>
+    <string name="rentang_ayat">Ayat %1$d–%2$d</string>
+    <string name="rentang_halaman">Halaman %1$d–%2$d</string>
+    <string name="err_surah_kosong">Nama surah wajib diisi</string>
+    <string name="err_surah_panjang">Nama surah maksimal 100 karakter</string>
+    <string name="err_ayat_awal_kosong">Ayat awal wajib diisi</string>
+    <string name="err_ayat_akhir_kosong">Ayat akhir wajib diisi</string>
+    <string name="err_ayat_min">Ayat minimal 1</string>
+    <string name="err_ayat_akhir_kurang">Ayat akhir harus ≥ ayat awal</string>
+    <string name="err_halaman_awal_kosong">Halaman awal wajib diisi</string>
+    <string name="err_halaman_akhir_kosong">Halaman akhir wajib diisi</string>
+    <string name="err_halaman_rentang">Halaman harus 1 sampai 604</string>
+    <string name="err_halaman_akhir_kurang">Halaman akhir harus ≥ halaman awal</string>
 </resources>

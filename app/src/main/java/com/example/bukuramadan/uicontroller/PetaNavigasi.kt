@@ -35,6 +35,12 @@ import com.example.bukuramadan.uicontroller.route.DestinasiAmalanEntry
 import com.example.bukuramadan.view.amalan.HalamanAmalanEdit
 import com.example.bukuramadan.view.amalan.HalamanAmalanEntry
 import com.example.bukuramadan.view.amalan.HalamanAmalanHome
+import com.example.bukuramadan.uicontroller.route.DestinasiTilawahEdit
+import com.example.bukuramadan.uicontroller.route.DestinasiTilawahEntry
+import com.example.bukuramadan.view.tilawah.HalamanTilawahEdit
+import com.example.bukuramadan.view.tilawah.HalamanTilawahEntry
+import com.example.bukuramadan.view.tilawah.HalamanTilawahHome
+
 @Composable
 fun PetaNavigasi(
     startDestination: String,
@@ -127,7 +133,28 @@ fun PetaNavigasi(
                 HalamanSementara(stringResource(DestinasiCeramah.titleRes))
             }
             composable(DestinasiTilawah.route) {
-                HalamanSementara(stringResource(DestinasiTilawah.titleRes))
+                HalamanTilawahHome(
+                    onTambah = { navController.navigate(DestinasiTilawahEntry.route) },
+                    onEdit = { id -> navController.navigate(DestinasiTilawahEdit.buatRoute(id)) },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(DestinasiTilawahEntry.route) {
+                HalamanTilawahEntry(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(
+                route = DestinasiTilawahEdit.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiTilawahEdit.ID_ARG) { type = NavType.IntType })
+            ) {
+                HalamanTilawahEdit(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
             }
             composable(DestinasiAmalan.route) {
                 HalamanAmalanHome(
