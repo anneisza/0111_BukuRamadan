@@ -12,6 +12,7 @@ import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 import com.example.bukuramadan.apiservice.ServiceApiAmalan
 import com.example.bukuramadan.apiservice.ServiceApiTilawah
+import com.example.bukuramadan.apiservice.ServiceApiPuasaSalat
 
 interface ContainerApp {
     val tokenManager: TokenManager
@@ -19,6 +20,7 @@ interface ContainerApp {
     val repositoryProfil: RepositoryProfil
     val repositoryAmalan: RepositoryAmalan
     val repositoryTilawah: RepositoryTilawah
+    val repositoryPuasaSalat: RepositoryPuasaSalat
 }
 
 class DefaultContainerApp(private  val context: Context) : ContainerApp {
@@ -78,6 +80,10 @@ class DefaultContainerApp(private  val context: Context) : ContainerApp {
         retrofit.create(ServiceApiTilawah::class.java)
     }
 
+    private val servicePuasaSalat: ServiceApiPuasaSalat by lazy {
+        retrofit.create(ServiceApiPuasaSalat::class.java)
+    }
+
     override val repositoryAuth: RepositoryAuth by lazy {
         RepositoryAuth(context,serviceAuth, tokenManager)
     }
@@ -92,5 +98,9 @@ class DefaultContainerApp(private  val context: Context) : ContainerApp {
 
     override val repositoryTilawah: RepositoryTilawah by lazy {
         RepositoryTilawah(context, serviceTilawah)
+    }
+
+    override val repositoryPuasaSalat: RepositoryPuasaSalat by lazy {
+        RepositoryPuasaSalat(context,servicePuasaSalat)
     }
 }

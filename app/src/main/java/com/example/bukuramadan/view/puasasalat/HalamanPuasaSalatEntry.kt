@@ -1,0 +1,64 @@
+package com.example.bukuramadan.view.puasasalat
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bukuramadan.R
+import com.example.bukuramadan.view.komponen.BarisJudul
+import com.example.bukuramadan.view.komponen.DialogValidasi
+import com.example.bukuramadan.view.komponen.TombolUtama
+import com.example.bukuramadan.viewmodel.PenyediaViewModel
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatEntryViewModel
+
+@Composable
+fun HalamanPuasaSalatEntry(
+    onKembali: () -> Unit,
+    onBerhasil: () -> Unit,
+    onKeLogin: () -> Unit,
+    viewModel: PuasaSalatEntryViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    val s = viewModel.uiState
+    val spasi = dimensionResource(R.dimen.spacing_field)
+
+    LaunchedEffect(s.berhasil) { if (s.berhasil) onBerhasil() }
+    LaunchedEffect(s.sesiHabis) { if (s.sesiHabis) onKeLogin() }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        BarisJudul(stringResource(R.string.ps_title_tambah), onKembali)
+        Spacer(Modifier.height(spasi))
+
+        FormPuasaSalat(form = s.form, onChange = viewModel::onFormChange, errors = s.errors)
+
+        s.error?.let {
+            Spacer(Modifier.height(spasi))
+            Text(it, color = MaterialTheme.colorScheme.error)
+        }
+
+        Spacer(Modifier.height(spasi))
+        TombolUtama(
+            teks = stringResource(R.string.btn_simpan),
+            onClick = viewModel::simpan,
+            isLoading = s.isLoading
+        )
+    }
+
+    if (s.alertValidasi) DialogValidasi(onDismiss = viewModel::tutupAlert)
+}

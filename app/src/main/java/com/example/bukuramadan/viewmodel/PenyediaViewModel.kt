@@ -12,6 +12,11 @@ import com.example.bukuramadan.viewmodel.amalan.AmalanHomeViewModel
 import com.example.bukuramadan.viewmodel.auth.LoginViewModel
 import com.example.bukuramadan.viewmodel.auth.RegisterViewModel
 import com.example.bukuramadan.viewmodel.beranda.BerandaViewModel
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatDetailViewModel
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatEditUiState
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatEditViewModel
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatEntryViewModel
+import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatHomeViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahEditViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahEntryViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahHomeViewModel
@@ -50,6 +55,27 @@ object PenyediaViewModel {
         initializer {
             val c = aplikasiBukuRamadan().container
             TilawahEditViewModel(this.createSavedStateHandle(), c.repositoryTilawah, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            PuasaSalatHomeViewModel(c.repositoryPuasaSalat, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            PuasaSalatDetailViewModel(
+                this.createSavedStateHandle(),
+                c.repositoryPuasaSalat,
+                c.repositoryAuth
+            )
+        }
+
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            PuasaSalatEntryViewModel(c.repositoryPuasaSalat, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            PuasaSalatEditViewModel(this.createSavedStateHandle(),c.repositoryPuasaSalat, c.repositoryAuth)
         }
     }
 }
