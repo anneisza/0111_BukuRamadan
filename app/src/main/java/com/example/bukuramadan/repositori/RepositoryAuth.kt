@@ -6,7 +6,7 @@ import com.example.bukuramadan.modeldata.LoginRequest
 import com.example.bukuramadan.modeldata.LoginResponse
 import com.example.bukuramadan.modeldata.RegisterRequest
 import com.example.bukuramadan.modeldata.RegisterResponse
-
+import com.example.bukuramadan.modeldata.UserData
 
 class RepositoryAuth(
     private val context: Context,
@@ -33,4 +33,13 @@ class RepositoryAuth(
     fun sudahLogin(): Boolean = tokenManager.sudahLogin()
 
     fun namaUser(): String? = tokenManager.ambilNama()
+
+    fun idUser(): Int = tokenManager.ambilIdUser()
+
+    fun dataUser() = UserData(
+        idUser = tokenManager.ambilIdUser(),
+        nama = tokenManager.ambilNama().orEmpty(),
+        username = tokenManager.ambilUsername().orEmpty(),
+        email = tokenManager.ambilEmail().orEmpty()
+    )
 }

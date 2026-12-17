@@ -14,8 +14,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Icon
@@ -32,10 +32,11 @@ import com.example.bukuramadan.ui.theme.AbuMuda
 import com.example.bukuramadan.ui.theme.HijauUtama
 import com.example.bukuramadan.ui.theme.TeksGelap
 import com.example.bukuramadan.uicontroller.route.DestinasiAmalan
+import com.example.bukuramadan.uicontroller.route.DestinasiBeranda
 import com.example.bukuramadan.uicontroller.route.DestinasiCeramah
 import com.example.bukuramadan.uicontroller.route.DestinasiPuasaSalat
-import com.example.bukuramadan.uicontroller.route.DestinasiRekap
 import com.example.bukuramadan.uicontroller.route.DestinasiTilawah
+import androidx.compose.material.icons.filled.Home
 
 private data class ItemBar(
     val route: String,
@@ -44,7 +45,7 @@ private data class ItemBar(
 )
 
 private val daftarItem = listOf(
-    ItemBar(DestinasiRekap.route, Icons.Default.Assessment, DestinasiRekap.titleRes),
+    ItemBar(DestinasiBeranda.route, Icons.Default.Home, DestinasiBeranda.titleRes),
     ItemBar(DestinasiPuasaSalat.route, Icons.Default.Edit, DestinasiPuasaSalat.titleRes),
     ItemBar(DestinasiCeramah.route, Icons.Default.RecordVoiceOver, DestinasiCeramah.titleRes),
     ItemBar(DestinasiTilawah.route, Icons.AutoMirrored.Filled.MenuBook, DestinasiTilawah.titleRes),

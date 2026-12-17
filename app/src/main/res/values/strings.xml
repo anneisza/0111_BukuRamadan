@@ -51,11 +51,19 @@
     <string name="link_to_register">Buat akun baru</string>
     <string name="err_identifier_kosong">Email atau nama pengguna tidak boleh kosong</string>
 
-    <!-- Beranda sementara -->
-    <string name="title_beranda">Beranda</string>
-    <string name="salam_beranda">Assalamu\'alaikum, %1$s!</string>
-    <string name="btn_logout">Keluar</string>
-    <string name="btn_tes_sesi">Tes sesi (sementara)</string>
+    <!-- Beranda -->
+    <string name="title_ringkasan_hari_ini">Ringkasan Hari Ini</string>
+    <string name="label_puasa">Puasa</string>
+    <string name="label_salat_berjamaah">Salat berjamaah</string>
+    <string name="label_tarawih">Tarawih</string>
+    <string name="label_kultum_subuh">Kultum Subuh</string>
+    <string name="label_infak">Infak</string>
+    <string name="label_hari_puasa">Hari puasa</string>
+    <string name="label_salat_sunah">Salat sunah</string>
+    <string name="tanda_centang">✓</string>
+    <string name="tanda_kosong">-</string>
+    <string name="ringkas_ayat">%1$s %2$d-%3$d</string>
+    <string name="ringkas_halaman">%1$s hal. %2$d-%3$d</string>
 
     <!-- Kerangka UI -->
     <string name="title_puasa_salat">Puasa &amp; Salat</string>
@@ -184,4 +192,63 @@
     <string name="ps_btn_ubah_catatan">Ubah Catatan</string>
     <string name="ps_err_alasan_puasa_kosong">Alasan tidak puasa wajib diisi</string>
     <string name="ps_err_alasan_salat_kosong">Alasan tidak salat wajib diisi</string>
+
+    <!-- Ceramah -->
+    <string name="title_tambah_ceramah">Tambah Ceramah</string>
+    <string name="title_edit_ceramah">Edit Ceramah</string>
+    <string name="title_detail_ceramah">Detail Ceramah</string>
+    <string name="hint_cari_ceramah">Cari judul, penceramah, imam</string>
+    <string name="label_jenis_ceramah">Jenis ceramah</string>
+    <string name="label_masjid">Masjid</string>
+    <string name="hint_masjid">Nama masjid</string>
+    <string name="label_nama_imam">Nama imam</string>
+    <string name="hint_nama_imam">Nama imam</string>
+    <string name="label_penceramah">Penceramah</string>
+    <string name="hint_penceramah">Nama penceramah</string>
+    <string name="label_isi_ceramah">ISI CERAMAH</string>
+    <string name="label_judul">Judul ceramah</string>
+    <string name="hint_judul">Judul ceramah</string>
+    <string name="label_ringkasan">Ringkasan isi ceramah</string>
+    <string name="hint_ringkasan">Ringkasan isi ceramah…</string>
+    <string name="label_foto_bukti">Foto bukti imam/penceramah</string>
+    <string name="msg_belum_ada_foto">Belum ada foto</string>
+    <string name="msg_ambil_atau_pilih">Ambil foto atau pilih dari galeri</string>
+    <string name="msg_ganti_foto">Ketuk untuk mengganti foto</string>
+    <string name="bantuan_catatan_harian">Catatan harian pada tanggal ini harus sudah ada.</string>
+    <string name="bantuan_izin_foto">Mintalah izin sebelum memotret orang lain.</string>
+    <string name="dialog_foto_title">Foto bukti</string>
+    <string name="btn_ambil_foto">Ambil foto</string>
+    <string name="btn_pilih_galeri">Pilih dari galeri</string>
+    <string name="chip_ada_bukti">Ada Bukti</string>
+    <string name="chip_belum_bukti">Belum ada bukti</string>
+    <string name="info_penceramah">Penceramah: %1$s</string>
+    <string name="info_imam">Imam: %1$s</string>
+    <string name="info_masjid">Masjid: %1$s</string>
+    <string name="err_judul_kosong">Judul ceramah wajib diisi</string>
+    <string name="err_judul_panjang">Judul maksimal 200 karakter</string>
+    <string name="err_masjid_panjang">Nama masjid maksimal 150 karakter</string>
+    <string name="err_imam_panjang">Nama imam maksimal 100 karakter</string>
+    <string name="err_penceramah_panjang">Nama penceramah maksimal 100 karakter</string>
+    <string name="foto_noproses">Foto tidak dapat diproses. Coba pilih foto lain (JPG, PNG, atau WEBP).</string>
+    <string name="data_gakketemu">Data tidak ditemukan</string>
+
+    <!-- Rekap Ibadah -->
+    <string name="title_rekap_ibadah">REKAP IBADAH</string>
+    <string name="desc_rekap_ibadah">Puasa &amp; salat, ceramah, tilawah, dan amalan dalam satu laporan.</string>
+    <string name="btn_pratinjau">Pratinjau</string>
+    <string name="btn_ekspor_pdf">Ekspor PDF</string>
+    <string name="btn_bagikan">Bagikan</string>
+    <string name="msg_foto_ortu_kosong">Belum ada foto bersama orang tua</string>
+    <string name="msg_foto_ortu_wajib">Unggah foto bersama orang tua terlebih dahulu untuk mengekspor, mencetak, pratinjau, atau membagikan PDF.</string>
+    <string name="msg_mengunggah">Mengunggah foto…</string>
+
+    <!-- Galeri dan Profil -->
+    <string name="title_galeri">Galeri Bukti</string>
+    <string name="label_info_akun">Informasi Akun</string>
+
+    <!-- Beranda sementara -->
+    <string name="title_beranda">Beranda</string>
+    <string name="salam_beranda">Assalamu\'alaikum, %1$s!</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="btn_tes_sesi">Tes sesi (sementara)</string>
 </resources>

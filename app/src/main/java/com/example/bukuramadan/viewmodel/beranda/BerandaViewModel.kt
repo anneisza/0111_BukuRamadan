@@ -1,46 +1,81 @@
 package com.example.bukuramadan.viewmodel.beranda
 
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.bukuramadan.modeldata.Rekap
 import com.example.bukuramadan.repositori.HasilApi
 import com.example.bukuramadan.repositori.RepositoryAuth
-import com.example.bukuramadan.repositori.RepositoryProfil
+import com.example.bukuramadan.repositori.RepositoryLaporan
 import kotlinx.coroutines.launch
 
 data class BerandaUiState(
-    val nama: String = "",
-    val hasilTes: String? = null,
+    val rekap: Rekap? = null,
+    val namaCache: String = "",
+    val isLoading: Boolean = false,
+    val error: String? = null,
+    val sedangUnggah: Boolean = false,
+    val errorUnggah: String? = null,
     val sesiHabis: Boolean = false
 )
 
 class BerandaViewModel(
     private val repoAuth: RepositoryAuth,
-    private val repoProfil: RepositoryProfil
+    private val repoLaporan: RepositoryLaporan
 ) : ViewModel() {
-    var uiState by mutableStateOf(BerandaUiState(nama = repoAuth.namaUser().orEmpty()))
+    var uiState by mutableStateOf(BerandaUiState(namaCache = repoAuth.namaUser().orEmpty()))
         private set
 
-    fun tesSesi() {
+    fun muat() {
         viewModelScope.launch {
-            uiState = uiState.copy(hasilTes = "Memuat…")
-            uiState = when (val hasil = repoProfil.ambilProfil()) {
-                is HasilApi.Sukses ->
-                    uiState.copy(hasilTes = "Sesi OK: @${hasil.data.data?.username}")
-                is HasilApi.Gagal -> if (hasil.tokenTidakValid) {
-                    repoAuth.logout()
-                    uiState.copy(sesiHabis = true)
-                } else {
-                    uiState.copy(hasilTes = hasil.pesanLengkap)
+            uiState = uiState.copy(isLoading = true, error = null)
+            when (val hasil = repoLaporan.getRekap()) {
+                is HasilApi.Sukses -> {
+                    val rekap = hasil.data.data
+                    uiState = uiState.copy(
+                        isLoading = false,
+                        rekap = rekap ?: uiState.rekap,
+                        error = if (rekap == null) "Data tidak ditemukan" else null
+                    )
+                }
+                is HasilApi.Gagal -> tanganiGagal(hasil)
+            }
+        }
+    }
+
+    fun unggahFoto(uri: Uri) {
+        if (uiState.sedangUnggah) return
+        viewModelScope.launch {
+            uiState = uiState.copy(sedangUnggah = true, errorUnggah = null)
+            when (val hasil = repoLaporan.unggahFotoOrangtua(uri)) {
+                is HasilApi.Sukses -> {
+                    uiState = uiState.copy(sedangUnggah = false)
+                    muat()
+                }
+                is HasilApi.Gagal -> {
+                    if (hasil.tokenTidakValid) {
+                        repoAuth.logout()
+                        uiState = uiState.copy(sedangUnggah = false, sesiHabis = true)
+                    } else {
+                        uiState = uiState.copy(
+                            sedangUnggah = false,
+                            errorUnggah = hasil.pesanLengkap
+                        )
+                    }
                 }
             }
         }
     }
 
-    fun logout() {
-        repoAuth.logout()
-        uiState = uiState.copy(sesiHabis = true)
+    private fun tanganiGagal(hasil: HasilApi.Gagal) {
+        if (hasil.tokenTidakValid) {
+            repoAuth.logout()
+            uiState = uiState.copy(isLoading = false, sesiHabis = true)
+        } else {
+            uiState = uiState.copy(isLoading = false, error = hasil.pesanLengkap)
+        }
     }
 }

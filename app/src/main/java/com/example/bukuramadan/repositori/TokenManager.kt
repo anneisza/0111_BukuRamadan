@@ -41,4 +41,6 @@ class TokenManager(context: Context) {
         const val KEY_USERNAME = "username"
         const val KEY_EMAIL = "email"
     }
+
+    fun ambilIdUser(): Int = prefs.getInt(KEY_ID, 0)
 }

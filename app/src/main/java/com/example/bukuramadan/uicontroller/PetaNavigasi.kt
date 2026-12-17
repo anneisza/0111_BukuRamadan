@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import com.example.bukuramadan.uicontroller.route.DestinasiAmalan
 import com.example.bukuramadan.uicontroller.route.DestinasiBeranda
@@ -23,10 +22,8 @@ import com.example.bukuramadan.uicontroller.route.DestinasiLogin
 import com.example.bukuramadan.uicontroller.route.DestinasiProfil
 import com.example.bukuramadan.uicontroller.route.DestinasiPuasaSalat
 import com.example.bukuramadan.uicontroller.route.DestinasiRegister
-import com.example.bukuramadan.uicontroller.route.DestinasiRekap
 import com.example.bukuramadan.uicontroller.route.DestinasiTilawah
 import com.example.bukuramadan.view.komponen.BottomBarUtama
-import com.example.bukuramadan.view.komponen.HalamanSementara
 import com.example.bukuramadan.view.komponen.TopBarUtama
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -47,6 +44,14 @@ import com.example.bukuramadan.view.puasasalat.HalamanPuasaSalatDetail
 import com.example.bukuramadan.view.puasasalat.HalamanPuasaSalatEdit
 import com.example.bukuramadan.view.puasasalat.HalamanPuasaSalatEntry
 import com.example.bukuramadan.view.puasasalat.HalamanPuasaSalatHome
+import com.example.bukuramadan.uicontroller.route.DestinasiCeramahDetail
+import com.example.bukuramadan.uicontroller.route.DestinasiCeramahEdit
+import com.example.bukuramadan.uicontroller.route.DestinasiCeramahEntry
+import com.example.bukuramadan.view.ceramah.HalamanCeramahDetail
+import com.example.bukuramadan.view.ceramah.HalamanCeramahEdit
+import com.example.bukuramadan.view.ceramah.HalamanCeramahEntry
+import com.example.bukuramadan.view.ceramah.HalamanCeramahHome
+import com.example.bukuramadan.view.profil.HalamanProfil
 
 @Composable
 fun PetaNavigasi(
@@ -169,7 +174,40 @@ fun PetaNavigasi(
                 )
             }
             composable(DestinasiCeramah.route) {
-                HalamanSementara(stringResource(DestinasiCeramah.titleRes))
+                HalamanCeramahHome(
+                    onTambah = { navController.navigate(DestinasiCeramahEntry.route) },
+                    onDetail = { id -> navController.navigate(DestinasiCeramahDetail.buatRoute(id)) },
+                    onEdit = { id -> navController.navigate(DestinasiCeramahEdit.buatRoute(id)) },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(DestinasiCeramahEntry.route) {
+                HalamanCeramahEntry(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(
+                route = DestinasiCeramahDetail.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiCeramahDetail.ID_ARG) { type = NavType.IntType })
+            ) {
+                HalamanCeramahDetail(
+                    onKembali = { navController.popBackStack() },
+                    onTambah = { navController.navigate(DestinasiCeramahEntry.route) },
+                    onEdit = { id -> navController.navigate(DestinasiCeramahEdit.buatRoute(id)) },
+                    onKeLogin = keLogin
+                )
+            }
+            composable(
+                route = DestinasiCeramahEdit.routeWithArgs,
+                arguments = listOf(navArgument(DestinasiCeramahEdit.ID_ARG) { type = NavType.IntType })
+            ) {
+                HalamanCeramahEdit(
+                    onKembali = { navController.popBackStack() },
+                    onBerhasil = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
             }
             composable(DestinasiTilawah.route) {
                 HalamanTilawahHome(
@@ -219,11 +257,11 @@ fun PetaNavigasi(
                     onKeLogin = keLogin
                 )
             }
-            composable(DestinasiRekap.route) {
-                HalamanSementara(stringResource(DestinasiRekap.titleRes))
-            }
             composable(DestinasiProfil.route) {
-                HalamanSementara(stringResource(DestinasiProfil.titleRes))
+                HalamanProfil(
+                    onKembali = { navController.popBackStack() },
+                    onKeLogin = keLogin
+                )
             }
 
         }

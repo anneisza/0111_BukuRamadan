@@ -20,6 +20,12 @@ import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatHomeViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahEditViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahEntryViewModel
 import com.example.bukuramadan.viewmodel.tilawah.TilawahHomeViewModel
+import com.example.bukuramadan.viewmodel.ceramah.CeramahDetailViewModel
+import com.example.bukuramadan.viewmodel.ceramah.CeramahEditViewModel
+import com.example.bukuramadan.viewmodel.ceramah.CeramahEntryViewModel
+import com.example.bukuramadan.viewmodel.ceramah.CeramahHomeViewModel
+import com.example.bukuramadan.viewmodel.galeri.GaleriViewModel
+import com.example.bukuramadan.viewmodel.profil.ProfilViewModel
 
 fun CreationExtras.aplikasiBukuRamadan(): AplikasiBukuRamadan =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiBukuRamadan
@@ -28,10 +34,6 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { LoginViewModel(aplikasiBukuRamadan().container.repositoryAuth) }
         initializer { RegisterViewModel(aplikasiBukuRamadan().container.repositoryAuth) }
-        initializer {
-            val c = aplikasiBukuRamadan().container
-            BerandaViewModel(c.repositoryAuth, c.repositoryProfil)
-        }
         initializer {
             val c = aplikasiBukuRamadan().container
             AmalanHomeViewModel(c.repositoryAmalan, c.repositoryAuth)
@@ -68,7 +70,6 @@ object PenyediaViewModel {
                 c.repositoryAuth
             )
         }
-
         initializer {
             val c = aplikasiBukuRamadan().container
             PuasaSalatEntryViewModel(c.repositoryPuasaSalat, c.repositoryAuth)
@@ -77,5 +78,36 @@ object PenyediaViewModel {
             val c = aplikasiBukuRamadan().container
             PuasaSalatEditViewModel(this.createSavedStateHandle(),c.repositoryPuasaSalat, c.repositoryAuth)
         }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            CeramahHomeViewModel(c.repositoryCeramah, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            CeramahDetailViewModel(this.createSavedStateHandle(), c.repositoryCeramah, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            CeramahEntryViewModel(c.repositoryCeramah, c.repositoryAuth)
+        }
+        initializer {
+            val app = aplikasiBukuRamadan()
+            val c = app.container
+            CeramahEditViewModel(
+                this.createSavedStateHandle(),
+                app,
+                c.repositoryCeramah,
+                c.repositoryAuth
+            )
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            BerandaViewModel(c.repositoryAuth, c.repositoryLaporan)
+        }
+        initializer {
+            val c = aplikasiBukuRamadan().container
+            ProfilViewModel(c.repositoryAuth, c.repositoryProfil)
+        }
+        initializer { GaleriViewModel(aplikasiBukuRamadan().container.repositoryAuth) }
     }
 }
