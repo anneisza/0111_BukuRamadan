@@ -36,8 +36,14 @@
 | Komponen UI & Halaman Register | `b982aec` – `d80b4be` | Membuat komponen reusable `KolomTeks` (dengan mode sandi), `DialogValidasi`, dan membangun antarmuka `HalamanRegister`. |
 | Konfigurasi Navigasi | `1803de0` – `f8c1589` | Membuat interface dan objek destinasi registrasi, menyusun `PetaNavigasi`, dan menghubungkannya sebagai rute awal di `MainActivity`. |
 
-### Pertemuan 14
-(menyusul)
+### Pertemuan 14 (16 - 22 Desember 2026)
+
+| Nama Pekerjaan | Hash Commit | Deskripsi |
+| :--- | :--- | :--- |
+| Fitur Login & Kerangka Navigasi Utama | `ae711a3` – `093644c` | Membangun halaman Login, mengatur pembaruan logo aplikasi, serta menyusun kerangka UI utama (Top Bar, Bottom Bar, dan alur navigasi antar menu). |
+| Fitur Amalan & Tilawah | `3e6f07e` – `9b39ddc` | Mengimplementasikan fitur pencatatan, daftar riwayat, detail, dan pengelolaan data amalan harian serta tilawah Al-Qur'an. |
+| Fitur Puasa, Salat & Ceramah | `5744cd9` | Membangun fitur pencatatan ibadah puasa harian, salat wajib (termasuk rawatib), salat sunah, serta catatan ceramah. |
+| Fitur Beranda, Profil & Rekap Laporan | `889e628` – `88d4c6e` | Membuat halaman Beranda (ringkasan harian & capaian ibadah), halaman Profil, serta fitur pratinjau, ekspor PDF, bagikan laporan, hapus foto orang tua, multi-surah tilawah, dan penyempurnaan validasi form. |
 
 ### Pertemuan 15
 (menyusul)
