@@ -52,7 +52,7 @@ fun HalamanTilawahEdit(
 
         when {
             s.dataSiap -> {
-                FormTilawah(form = s.form, onChange = viewModel::onFormChange, errors = s.errors)
+                FormTilawah(form = s.form, onChange = viewModel::onFormChange, errors = s.errors, izinkanMultiSurah = false)
 
                 s.error?.let {
                     Spacer(Modifier.height(spasi))

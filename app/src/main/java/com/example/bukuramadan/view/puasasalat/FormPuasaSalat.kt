@@ -34,7 +34,7 @@ import com.example.bukuramadan.viewmodel.puasasalat.FormPuasaSalatError
 import com.example.bukuramadan.viewmodel.puasasalat.FormPuasaSalatState
 import com.example.bukuramadan.viewmodel.puasasalat.SalatWajibForm
 import com.example.bukuramadan.viewmodel.puasasalat.SunahForm
-
+import androidx.compose.foundation.layout.fillMaxWidth
 @Composable
 fun FormPuasaSalat(
     form: FormPuasaSalatState,
@@ -103,11 +103,6 @@ fun FormPuasaSalat(
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold
         )
-        Text(
-            text = stringResource(R.string.ps_bantuan_rawatib),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
         Spacer(Modifier.height(8.dp))
         form.wajib.forEach { w ->
             BarisSalatWajib(
@@ -146,6 +141,7 @@ fun FormPuasaSalat(
             label = stringResource(R.string.ps_label_sunah_lain),
             nilai = form.sunahLain,
             onNilaiBerubah = { onChange(form.copy(sunahLain = it.take(30))) },
+            errorRes = errors.sunahLain,
             placeholder = stringResource(R.string.ps_hint_sunah_lain)
         )
         Text(
@@ -164,6 +160,7 @@ private fun BarisSalatWajib(
     onUbah: (SalatWajibForm) -> Unit
 ) {
     val warnaCek = CheckboxDefaults.colors(checkedColor = HijauUtama)
+    val sudahSalat = w.pelaksanaan.isNotBlank() && w.pelaksanaan != CaraSalat.TIDAK
 
     Column {
         Text(
@@ -171,32 +168,34 @@ private fun BarisSalatWajib(
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(
-                checked = w.sebelum,
-                onCheckedChange = { onUbah(w.copy(sebelum = it)) },
-                colors = warnaCek
-            )
-            KolomDropdown(
-                nilai = w.pelaksanaan,
-                opsi = opsi,
-                onPilih = { onUbah(w.copy(pelaksanaan = it)) },
-                placeholder = stringResource(R.string.ps_hint_pelaksanaan),
-                modifier = Modifier.weight(1f)
-            )
-            if (w.nama in NamaSalat.adaBadiyah) {
+        KolomDropdown(
+            nilai = w.pelaksanaan,
+            opsi = opsi,
+            onPilih = {
+                onUbah(
+                    if (it == CaraSalat.TIDAK) w.copy(pelaksanaan = it, sebelum = false, sesudah = false)
+                    else w.copy(pelaksanaan = it)
+                )
+            },
+            placeholder = stringResource(R.string.ps_hint_pelaksanaan),
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (sudahSalat) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
-                    checked = w.sesudah,
-                    onCheckedChange = { onUbah(w.copy(sesudah = it)) },
+                    checked = w.sebelum,
+                    onCheckedChange = { onUbah(w.copy(sebelum = it)) },
                     colors = warnaCek
                 )
-            } else {
-                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                    Box(
-                        Modifier
-                            .size(24.dp)
-                            .background(Color(0xFF1B1B1B))
+                Text(stringResource(R.string.ps_qabliyah))
+                if (w.nama in NamaSalat.adaBadiyah) {
+                    Spacer(Modifier.width(16.dp))
+                    Checkbox(
+                        checked = w.sesudah,
+                        onCheckedChange = { onUbah(w.copy(sesudah = it)) },
+                        colors = warnaCek
                     )
+                    Text(stringResource(R.string.ps_badiyah))
                 }
             }
         }

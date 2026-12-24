@@ -70,6 +70,15 @@ class BerandaViewModel(
         }
     }
 
+    fun hapusFoto() {
+        viewModelScope.launch {
+            when (val hasil = repoLaporan.hapusFotoOrangtua()) {
+                is HasilApi.Sukses -> muat()
+                is HasilApi.Gagal -> tanganiGagal(hasil)
+            }
+        }
+    }
+
     private fun tanganiGagal(hasil: HasilApi.Gagal) {
         if (hasil.tokenTidakValid) {
             repoAuth.logout()

@@ -107,6 +107,7 @@ fun FormCeramah(
             nilai = form.ringkasan,
             onNilaiBerubah = { onChange(form.copy(ringkasan = it)) },
             placeholder = stringResource(R.string.hint_ringkasan),
+            errorRes = errors.ringkasan,
             barisMin = 5
         )
         Spacer(Modifier.height(spasi))

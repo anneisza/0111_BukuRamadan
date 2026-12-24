@@ -194,7 +194,6 @@ fun PetaNavigasi(
             ) {
                 HalamanCeramahDetail(
                     onKembali = { navController.popBackStack() },
-                    onTambah = { navController.navigate(DestinasiCeramahEntry.route) },
                     onEdit = { id -> navController.navigate(DestinasiCeramahEdit.buatRoute(id)) },
                     onKeLogin = keLogin
                 )

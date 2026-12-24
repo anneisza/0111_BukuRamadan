@@ -16,9 +16,10 @@ data class FormAmalanState(
 data class FormAmalanError(
     val tanggal: Int? = null,
     val nama: Int? = null,
-    val nominal: Int? = null
+    val nominal: Int? = null,
+    val keterangan: Int? = null
 ) {
-    val adaError: Boolean get() = tanggal != null || nama != null || nominal != null
+    val adaError: Boolean get() = tanggal != null || nama != null || nominal != null || keterangan != null
 
     fun bersihkan(lama: FormAmalanState, baru: FormAmalanState) = copy(
         tanggal = if (lama.tanggal != baru.tanggal) null else tanggal,
@@ -30,7 +31,7 @@ data class FormAmalanError(
 fun FormAmalanState.keRequest() = AmalanRequest(
     tanggal = tanggal,
     jenisAmalan = jenis,
-    namaAmalan = if (jenis == JenisAmalan.KEGIATAN_POSITIF) nama.trim() else "",
+    namaAmalan = if (jenis == JenisAmalan.DZIKIR || jenis == JenisAmalan.KEGIATAN_POSITIF) nama.trim() else "",
     keterangan = keterangan.trim(),
     nominal = if (jenis == JenisAmalan.INFAK) nominal.toLongOrNull() else null
 )
@@ -38,7 +39,7 @@ fun FormAmalanState.keRequest() = AmalanRequest(
 fun Amalan.keForm() = FormAmalanState(
     tanggal = tanggal,
     jenis = jenisAmalan,
-    nama = if (jenisAmalan == JenisAmalan.KEGIATAN_POSITIF) namaAmalan else "",
+    nama = if (jenisAmalan == JenisAmalan.DZIKIR || jenisAmalan == JenisAmalan.KEGIATAN_POSITIF) namaAmalan else "",
     keterangan = keterangan.orEmpty(),
     nominal = nominalRupiah?.toString().orEmpty()
 )

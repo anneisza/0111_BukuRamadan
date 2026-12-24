@@ -53,7 +53,7 @@ class CeramahHomeViewModel(
             uiState = s
             val hasil = repo.getAll(
                 search = s.query.trim().ifBlank { null },
-                jenis = s.jenis
+                jenis = s.jenis.takeIf { it != "Semua" }
             )
             when (hasil) {
                 is HasilApi.Sukses ->

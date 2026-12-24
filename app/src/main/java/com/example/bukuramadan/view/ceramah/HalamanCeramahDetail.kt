@@ -14,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
@@ -52,7 +51,6 @@ import com.example.bukuramadan.viewmodel.ceramah.CeramahDetailViewModel
 @Composable
 fun HalamanCeramahDetail(
     onKembali: () -> Unit,
-    onTambah: () -> Unit,
     onEdit: (Int) -> Unit,
     onKeLogin: () -> Unit,
     viewModel: CeramahDetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
@@ -76,7 +74,6 @@ fun HalamanCeramahDetail(
         when {
             ceramah != null -> IsiDetail(
                 ceramah = ceramah,
-                onTambah = onTambah,
                 onEdit = { onEdit(ceramah.idCeramah) },
                 onHapus = { viewModel.tampilDialogHapus(true) }
             )
@@ -107,7 +104,6 @@ fun HalamanCeramahDetail(
 @Composable
 private fun IsiDetail(
     ceramah: Ceramah,
-    onTambah: () -> Unit,
     onEdit: () -> Unit,
     onHapus: () -> Unit
 ) {
@@ -133,9 +129,6 @@ private fun IsiDetail(
                     )
                 }
                 Spacer(Modifier.weight(1f))
-                IconButton(onClick = onTambah) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.desc_tambah))
-                }
                 IconButton(onClick = onEdit) {
                     Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.desc_edit))
                 }

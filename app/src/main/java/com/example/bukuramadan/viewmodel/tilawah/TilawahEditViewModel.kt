@@ -12,6 +12,9 @@ import com.example.bukuramadan.repositori.RepositoryTilawah
 import com.example.bukuramadan.uicontroller.route.DestinasiTilawahEdit
 import com.example.bukuramadan.viewmodel.validasi.ValidasiTilawah
 import kotlinx.coroutines.launch
+import com.example.bukuramadan.modeldata.Tilawah
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
 
 data class TilawahEditUiState(
     val form: FormTilawahState = FormTilawahState(),
@@ -43,7 +46,12 @@ class TilawahEditViewModel(
             uiState = uiState.copy(error = null)
             when (val hasil = repo.getById(id)) {
                 is HasilApi.Sukses -> {
-                    val data = hasil.data.data
+                    val jsonElement = hasil.data.data
+                    val data = jsonElement?.let {
+                        runCatching {
+                            jsonParser.decodeFromJsonElement<Tilawah>(it)
+                        }.getOrNull()
+                    }
                     uiState = if (data == null) {
                         uiState.copy(error = "Data tidak ditemukan")
                     } else {
@@ -54,6 +62,7 @@ class TilawahEditViewModel(
             }
         }
     }
+
 
     fun onFormChange(form: FormTilawahState) {
         val s = uiState
@@ -91,5 +100,8 @@ class TilawahEditViewModel(
 
     fun tutupAlert() {
         uiState = uiState.copy(alertValidasi = false)
+    }
+    private companion object {
+        val jsonParser = Json { ignoreUnknownKeys = true }
     }
 }

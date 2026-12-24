@@ -44,7 +44,7 @@ import com.example.bukuramadan.util.Konfig
 import com.example.bukuramadan.util.Tanggal
 import com.example.bukuramadan.viewmodel.PenyediaViewModel
 import com.example.bukuramadan.viewmodel.beranda.BerandaViewModel
-
+import androidx.compose.material3.TextButton
 @Composable
 fun HalamanBeranda(
     onKeLogin: () -> Unit,
@@ -80,7 +80,8 @@ fun HalamanBeranda(
                 rekap = rekap,
                 sedangUnggah = s.sedangUnggah,
                 errorUnggah = s.errorUnggah,
-                onFotoDipilih = { uri: Uri -> viewModel.unggahFoto(uri) }
+                onFotoDipilih = { uri: Uri -> viewModel.unggahFoto(uri) },
+                onHapusFoto = viewModel::hapusFoto
             )
             s.error != null -> Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -104,7 +105,8 @@ private fun IsiBeranda(
     rekap: Rekap,
     sedangUnggah: Boolean,
     errorUnggah: String?,
-    onFotoDipilih: (Uri) -> Unit
+    onFotoDipilih: (Uri) -> Unit,
+    onHapusFoto: () -> Unit
 ) {
     val capaian = rekap.capaian
 
@@ -124,16 +126,22 @@ private fun IsiBeranda(
     }
     Spacer(Modifier.height(16.dp))
 
-    KartuRekapIbadah(
-        fotoUrl = Konfig.urlFile(rekap.laporan.fotoBersamaOrangtua),
-        sedangUnggah = sedangUnggah,
-        errorUnggah = errorUnggah,
-        onFotoDipilih = onFotoDipilih,
-        // TODO tahap 8: Pratinjau, Ekspor PDF, Bagikan
-        onPratinjau = {},
-        onEkspor = {},
-        onBagikan = {}
-    )
+    AksiRekap(rekap) { onPratinjau, onEkspor, onBagikan ->
+        KartuRekapIbadah(
+            fotoUrl = Konfig.urlFile(rekap.laporan.fotoBersamaOrangtua),
+            sedangUnggah = sedangUnggah,
+            errorUnggah = errorUnggah,
+            onFotoDipilih = onFotoDipilih,
+            onPratinjau = onPratinjau,
+            onEkspor = onEkspor,
+            onBagikan = onBagikan
+        )
+    }
+    if (rekap.laporan.fotoBersamaOrangtua != null) {
+        TextButton(onClick = onHapusFoto) {
+            Text(stringResource(R.string.hapus_foto_beranda))
+        }
+    }
 }
 
 @Composable

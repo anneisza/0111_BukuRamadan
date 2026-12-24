@@ -21,7 +21,7 @@ object ValidasiAuth {
         v.isBlank() -> R.string.err_nama_kosong
         v.trim().length < 2 -> R.string.err_nama_pendek
         v.trim().length > 100 -> R.string.err_nama_panjang
-        else -> null
+        else -> ValidasiTeks.cek(v)
     }
 
     fun username(v: String): Int? = when {

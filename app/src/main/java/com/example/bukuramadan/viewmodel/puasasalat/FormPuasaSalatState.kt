@@ -34,10 +34,11 @@ data class FormPuasaSalatState(
 data class FormPuasaSalatError(
     val tanggal: Int? = null,
     val alasanPuasa: Int? = null,
-    val alasanSalat: Map<String, Int> = emptyMap()
+    val alasanSalat: Map<String, Int> = emptyMap(),
+    val sunahLain: Int? = null
 ) {
     val adaError: Boolean
-        get() = tanggal != null || alasanPuasa != null || alasanSalat.isNotEmpty()
+        get() = tanggal != null || alasanPuasa != null || alasanSalat.isNotEmpty() || sunahLain != null
 
     fun bersihkan(lama: FormPuasaSalatState, baru: FormPuasaSalatState) = copy(
         tanggal = if (lama.tanggal != baru.tanggal) null else tanggal,
@@ -48,7 +49,8 @@ data class FormPuasaSalatError(
             val l = lama.wajib.first { it.nama == nama }
             val b = baru.wajib.first { it.nama == nama }
             l.pelaksanaan == b.pelaksanaan && l.alasan == b.alasan
-        }
+        },
+        sunahLain = if (lama.sunahLain != baru.sunahLain) null else sunahLain
     )
 }
 

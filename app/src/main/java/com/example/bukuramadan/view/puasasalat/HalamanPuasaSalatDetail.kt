@@ -43,7 +43,7 @@ import com.example.bukuramadan.view.komponen.DialogHapus
 import com.example.bukuramadan.view.komponen.TombolUtama
 import com.example.bukuramadan.viewmodel.PenyediaViewModel
 import com.example.bukuramadan.viewmodel.puasasalat.PuasaSalatDetailViewModel
-
+import androidx.compose.material3.Scaffold
 @Composable
 fun HalamanPuasaSalatDetail(
     onKembali: () -> Unit,
@@ -57,57 +57,76 @@ fun HalamanPuasaSalatDetail(
     LaunchedEffect(s.terhapus) { if (s.terhapus) onKembali() }
     LaunchedEffect(s.sesiHabis) { if (s.sesiHabis) onKeLogin() }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onKembali) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.ps_desc_kembali)
-                )
-            }
-            Text(
-                text = stringResource(R.string.ps_title_detail),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f)
-            )
+    Scaffold(
+        bottomBar = {
             s.puasa?.let { p ->
-                IconButton(onClick = { onEdit(p.idPuasa) }) {
-                    Icon(
-                        Icons.Default.Edit,
-                        contentDescription = stringResource(R.string.desc_edit)
-                    )
-                }
-                IconButton(onClick = { viewModel.tampilDialogHapus(true) }) {
-                    Icon(
-                        Icons.Default.Delete,
-                        contentDescription = stringResource(R.string.desc_hapus),
-                        tint = Merah
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    TombolUtama(
+                        teks = stringResource(R.string.ps_btn_ubah_catatan),
+                        onClick = { onEdit(p.idPuasa) },
+                        isLoading = false
                     )
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
-
-        when {
-            s.puasa != null -> IsiDetail(s.puasa, onUbah = { onEdit(s.puasa.idPuasa) })
-            s.error != null -> Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(s.error, color = MaterialTheme.colorScheme.error)
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = viewModel::muat) {
-                    Text(stringResource(R.string.btn_coba_lagi))
+    ) { innerPadding ->
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onKembali) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.ps_desc_kembali)
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.ps_title_detail),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                s.puasa?.let { p ->
+                    IconButton(onClick = { onEdit(p.idPuasa) }) {
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.desc_edit)
+                        )
+                    }
+                    IconButton(onClick = { viewModel.tampilDialogHapus(true) }) {
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.desc_hapus),
+                            tint = Merah
+                        )
+                    }
                 }
             }
-            else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+            Spacer(Modifier.height(8.dp))
+
+            when {
+                s.puasa != null -> IsiDetail(s.puasa)
+                s.error != null -> Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(s.error, color = MaterialTheme.colorScheme.error)
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = viewModel::muat) {
+                        Text(stringResource(R.string.btn_coba_lagi))
+                    }
+                }
+                else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
             }
         }
     }
@@ -121,7 +140,7 @@ fun HalamanPuasaSalatDetail(
 }
 
 @Composable
-private fun IsiDetail(p: Puasa, onUbah: () -> Unit) {
+private fun IsiDetail(p: Puasa) {
     val belumDiisi = stringResource(R.string.ps_belum_diisi)
     val telat = Telat.cek(p.tanggal, p.dibuatPada)
 
@@ -290,11 +309,6 @@ private fun IsiDetail(p: Puasa, onUbah: () -> Unit) {
             )
         }
 
-        TombolUtama(
-            teks = stringResource(R.string.ps_btn_ubah_catatan),
-            onClick = onUbah,
-            isLoading = false
-        )
-        Spacer(Modifier.height(16.dp))
+
     }
 }

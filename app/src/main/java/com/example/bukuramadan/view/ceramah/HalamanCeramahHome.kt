@@ -79,7 +79,7 @@ fun HalamanCeramahHome(
             )
             Spacer(Modifier.height(12.dp))
             BarisChip(
-                opsi = JenisCeramah.pilihan,
+                opsi = listOf("Semua") + JenisCeramah.pilihan,
                 terpilih = s.jenis,
                 onPilih = viewModel::onJenisChange
             )

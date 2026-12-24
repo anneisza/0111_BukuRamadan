@@ -20,22 +20,25 @@ data class FormCeramahState(
 data class FormCeramahError(
     val tanggal: Int? = null,
     val judul: Int? = null,
+    val ringkasan: Int? = null,
     val masjid: Int? = null,
     val imam: Int? = null,
     val penceramah: Int? = null
 ) {
     val adaError: Boolean
-        get() = tanggal != null || judul != null || masjid != null ||
-                imam != null || penceramah != null
+        get() = tanggal != null || judul != null || ringkasan != null ||
+                masjid != null || imam != null || penceramah != null
 
     fun bersihkan(lama: FormCeramahState, baru: FormCeramahState) = copy(
         tanggal = if (lama.tanggal != baru.tanggal) null else tanggal,
         judul = if (lama.judul != baru.judul) null else judul,
+        ringkasan = if (lama.ringkasan != baru.ringkasan) null else ringkasan,
         masjid = if (lama.masjid != baru.masjid) null else masjid,
         imam = if (lama.imam != baru.imam) null else imam,
         penceramah = if (lama.penceramah != baru.penceramah) null else penceramah
     )
 }
+
 
 fun FormCeramahState.keRequest() = CeramahRequest(
     tanggal = tanggal,

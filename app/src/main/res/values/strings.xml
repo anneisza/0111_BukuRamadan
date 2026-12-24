@@ -43,6 +43,7 @@
     <string name="kesalahan_sistem">Terjadi kesalahan tak terduga</string>
     <string name="umum">umum</string>
 
+
     <!-- Login -->
     <string name="login_title">Masuk</string>
     <string name="label_identifier">Email/nama pengguna</string>
@@ -64,6 +65,7 @@
     <string name="tanda_kosong">-</string>
     <string name="ringkas_ayat">%1$s %2$d-%3$d</string>
     <string name="ringkas_halaman">%1$s hal. %2$d-%3$d</string>
+    <string name="hapus_foto_beranda">Hapus foto orang tua</string>
 
     <!-- Kerangka UI -->
     <string name="title_puasa_salat">Puasa &amp; Salat</string>
@@ -111,6 +113,7 @@
     <string name="err_nama_amalan_kosong">Nama amalan wajib diisi untuk Kegiatan Positif</string>
     <string name="err_nama_amalan_panjang">Nama amalan maksimal 150 karakter</string>
     <string name="err_nominal_besar">Nominal maksimal 10 digit</string>
+    <string name="err_infak_tidak_sesuai">Format infak tidak sesuai\n</string>
 
     <!-- Tilawah -->
     <string name="title_tambah_tilawah">Tambah Tilawah</string>
@@ -144,6 +147,9 @@
     <string name="err_halaman_akhir_kosong">Halaman akhir wajib diisi</string>
     <string name="err_halaman_rentang">Halaman harus 1 sampai 604</string>
     <string name="err_halaman_akhir_kurang">Halaman akhir harus ≥ halaman awal</string>
+    <string name="err_ayat_maks">Ayat akhir melebihi jumlah ayat surah (%1$d ayat)</string>
+    <string name="err_halaman_satu_surah">Mode Halaman hanya berlaku untuk 1 surah</string>
+
 
     <!-- Puasa dan Salat -->
     <string name="ps_title_puasa_salat">Ibadah Puasa dan Salat</string>
@@ -192,6 +198,10 @@
     <string name="ps_btn_ubah_catatan">Ubah Catatan</string>
     <string name="ps_err_alasan_puasa_kosong">Alasan tidak puasa wajib diisi</string>
     <string name="ps_err_alasan_salat_kosong">Alasan tidak salat wajib diisi</string>
+    <string name="ps_qabliyah">Qabliyah</string>
+    <string name="ps_badiyah">Ba\'diyah</string>
+
+
 
     <!-- Ceramah -->
     <string name="title_tambah_ceramah">Tambah Ceramah</string>
@@ -232,6 +242,7 @@
     <string name="foto_noproses">Foto tidak dapat diproses. Coba pilih foto lain (JPG, PNG, atau WEBP).</string>
     <string name="data_gakketemu">Data tidak ditemukan</string>
 
+
     <!-- Rekap Ibadah -->
     <string name="title_rekap_ibadah">REKAP IBADAH</string>
     <string name="desc_rekap_ibadah">Puasa &amp; salat, ceramah, tilawah, dan amalan dalam satu laporan.</string>
@@ -251,4 +262,38 @@
     <string name="salam_beranda">Assalamu\'alaikum, %1$s!</string>
     <string name="btn_logout">Keluar</string>
     <string name="btn_tes_sesi">Tes sesi (sementara)</string>
+
+    <!-- Tambahan Validasi & UI Perbaikan Bug -->
+    <string name="err_dzikir_kosong">Pilih jenis bacaan dzikir terlebih dahulu</string>
+    <string name="err_dzikir_tidak_sesuai">Isian tidak sesuai dengan kategori Dzikir</string>
+    <string name="err_kegiatan_tidak_sesuai">Aktivitas dzikir atau infak tidak boleh masuk kategori Kegiatan Positif</string>
+    <string name="err_tidak_boleh_angka">Input tidak boleh hanya berupa angka</string>
+    <string name="err_ringkasan_kosong">Ringkasan isi ceramah wajib diisi</string>
+    <string name="label_bacaan_dzikir">Bacaan dzikir *</string>
+    <string name="hint_bacaan_dzikir">Pilih bacaan dzikir</string>
+    <string name="label_satu_surat_penuh">Baca satu surat penuh</string>
+    <string name="hint_pilih_surah">Pilih satu atau lebih surah</string>
+    <string name="title_dialog_surah">Pilih Surah Al-Qur\'an</string>
+    <string name="hint_cari_nama_surah">Cari nama atau nomor surah…</string>
+    <string name="bantuan_multi_surah">Membaca %1$d surah penuh (Total %2$d ayat).</string>
+    <string name="btn_selesai">Selesai</string>
+    <string name="err_teks_tidak_valid">Isi dengan kata, bukan hanya angka atau simbol</string>
+
+    <!-- Rekap & Ekspor Laporan -->
+    <string name="judul_laporan_ramadan">Laporan Buku Ramadan</string>
+    <string name="rekap_nama">Nama: %1$s</string>
+    <string name="rekap_dicetak">Dicetak: %1$s</string>
+    <string name="rekap_hari_puasa">Hari puasa: %1$d</string>
+    <string name="rekap_salat_berjamaah">Salat berjamaah: %1$d</string>
+    <string name="rekap_salat_sunah">Salat sunah: %1$d</string>
+    <string name="rekap_ceramah">Ceramah: %1$d</string>
+    <string name="rekap_tilawah">Tilawah: %1$d</string>
+    <string name="rekap_amalan">Amalan: %1$d</string>
+    <string name="msg_pdf_tersimpan">PDF tersimpan</string>
+    <string name="msg_pdf_gagal">Gagal menyimpan PDF</string>
+    <string name="judul_bagikan_laporan">Bagikan laporan</string>
+    <string name="title_pratinjau_laporan">Pratinjau Laporan</string>
+    <string name="btn_tutup">Tutup</string>
+
+
 </resources>

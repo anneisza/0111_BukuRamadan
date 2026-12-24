@@ -2,6 +2,7 @@ package com.example.bukuramadan.modeldata
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 object JenisRange {
     const val AYAT = "Ayat"
@@ -20,6 +21,7 @@ data class Tilawah(
     @SerialName("ayat_akhir") val ayatAkhir: Int? = null,
     @SerialName("halaman_awal") val halamanAwal: Int? = null,
     @SerialName("halaman_akhir") val halamanAkhir: Int? = null,
+    @SerialName("jumlah_ayat") val jumlahAyat: Int? = null,
     val catatan: String? = null
 )
 
@@ -32,6 +34,7 @@ data class TilawahRequest(
     @SerialName("ayat_akhir") val ayatAkhir: Int? = null,
     @SerialName("halaman_awal") val halamanAwal: Int? = null,
     @SerialName("halaman_akhir") val halamanAkhir: Int? = null,
+    @SerialName("satu_surat_penuh") val satuSuratPenuh: Boolean = false,
     val catatan: String
 )
 
@@ -43,5 +46,5 @@ data class DaftarTilawahResponse(
 @Serializable
 data class TilawahResponse(
     val message: String? = null,
-    val data: Tilawah? = null
+    val data: JsonElement? = null
 )

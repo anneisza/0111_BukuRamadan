@@ -1,0 +1,68 @@
+package com.example.bukuramadan.util
+
+data class InfoSurah(val nomor: Int, val nama: String, val jumlahAyat: Int)
+
+object DaftarSurah {
+    val semua = listOf(
+        InfoSurah(1, "Al-Fatihah", 7), InfoSurah(2, "Al-Baqarah", 286),
+        InfoSurah(3, "Ali Imran", 200), InfoSurah(4, "An-Nisa", 176),
+        InfoSurah(5, "Al-Maidah", 120), InfoSurah(6, "Al-Anam", 165),
+        InfoSurah(7, "Al-Araf", 206), InfoSurah(8, "Al-Anfal", 75),
+        InfoSurah(9, "At-Taubah", 129), InfoSurah(10, "Yunus", 109),
+        InfoSurah(11, "Hud", 123), InfoSurah(12, "Yusuf", 111),
+        InfoSurah(13, "Ar-Rad", 43), InfoSurah(14, "Ibrahim", 52),
+        InfoSurah(15, "Al-Hijr", 99), InfoSurah(16, "An-Nahl", 128),
+        InfoSurah(17, "Al-Isra", 111), InfoSurah(18, "Al-Kahf", 110),
+        InfoSurah(19, "Maryam", 98), InfoSurah(20, "Taha", 135),
+        InfoSurah(21, "Al-Anbiya", 112), InfoSurah(22, "Al-Hajj", 78),
+        InfoSurah(23, "Al-Muminun", 118), InfoSurah(24, "An-Nur", 64),
+        InfoSurah(25, "Al-Furqan", 77), InfoSurah(26, "Asy-Syuara", 227),
+        InfoSurah(27, "An-Naml", 93), InfoSurah(28, "Al-Qasas", 88),
+        InfoSurah(29, "Al-Ankabut", 69), InfoSurah(30, "Ar-Rum", 60),
+        InfoSurah(31, "Luqman", 34), InfoSurah(32, "As-Sajdah", 30),
+        InfoSurah(33, "Al-Ahzab", 73), InfoSurah(34, "Saba", 54),
+        InfoSurah(35, "Fatir", 45), InfoSurah(36, "Yasin", 83),
+        InfoSurah(37, "As-Saffat", 182), InfoSurah(38, "Sad", 88),
+        InfoSurah(39, "Az-Zumar", 75), InfoSurah(40, "Gafir", 85),
+        InfoSurah(41, "Fussilat", 54), InfoSurah(42, "Asy-Syura", 53),
+        InfoSurah(43, "Az-Zukhruf", 89), InfoSurah(44, "Ad-Dukhan", 59),
+        InfoSurah(45, "Al-Jasiyah", 37), InfoSurah(46, "Al-Ahqaf", 35),
+        InfoSurah(47, "Muhammad", 38), InfoSurah(48, "Al-Fath", 29),
+        InfoSurah(49, "Al-Hujurat", 18), InfoSurah(50, "Qaf", 45),
+        InfoSurah(51, "Az-Zariyat", 60), InfoSurah(52, "At-Tur", 49),
+        InfoSurah(53, "An-Najm", 62), InfoSurah(54, "Al-Qamar", 55),
+        InfoSurah(55, "Ar-Rahman", 78), InfoSurah(56, "Al-Waqiah", 96),
+        InfoSurah(57, "Al-Hadid", 29), InfoSurah(58, "Al-Mujadalah", 22),
+        InfoSurah(59, "Al-Hasyr", 24), InfoSurah(60, "Al-Mumtahanah", 13),
+        InfoSurah(61, "As-Saff", 14), InfoSurah(62, "Al-Jumuah", 11),
+        InfoSurah(63, "Al-Munafiqun", 11), InfoSurah(64, "At-Tagabun", 18),
+        InfoSurah(65, "At-Talaq", 12), InfoSurah(66, "At-Tahrim", 12),
+        InfoSurah(67, "Al-Mulk", 30), InfoSurah(68, "Al-Qalam", 52),
+        InfoSurah(69, "Al-Haqqah", 52), InfoSurah(70, "Al-Maarij", 44),
+        InfoSurah(71, "Nuh", 28), InfoSurah(72, "Al-Jinn", 28),
+        InfoSurah(73, "Al-Muzzammil", 20), InfoSurah(74, "Al-Muddassir", 56),
+        InfoSurah(75, "Al-Qiyamah", 40), InfoSurah(76, "Al-Insan", 31),
+        InfoSurah(77, "Al-Mursalat", 50), InfoSurah(78, "An-Naba", 40),
+        InfoSurah(79, "An-Naziat", 46), InfoSurah(80, "Abasa", 42),
+        InfoSurah(81, "At-Takwir", 29), InfoSurah(82, "Al-Infitar", 19),
+        InfoSurah(83, "Al-Mutaffifin", 36), InfoSurah(84, "Al-Insyiqaq", 25),
+        InfoSurah(85, "Al-Buruj", 22), InfoSurah(86, "At-Tariq", 17),
+        InfoSurah(87, "Al-Ala", 19), InfoSurah(88, "Al-Gasyiyah", 26),
+        InfoSurah(89, "Al-Fajr", 30), InfoSurah(90, "Al-Balad", 20),
+        InfoSurah(91, "Asy-Syams", 15), InfoSurah(92, "Al-Lail", 21),
+        InfoSurah(93, "Ad-Duha", 11), InfoSurah(94, "Asy-Syarh", 8),
+        InfoSurah(95, "At-Tin", 8), InfoSurah(96, "Al-Alaq", 19),
+        InfoSurah(97, "Al-Qadr", 5), InfoSurah(98, "Al-Bayyinah", 8),
+        InfoSurah(99, "Az-Zalzalah", 8), InfoSurah(100, "Al-Adiyat", 11),
+        InfoSurah(101, "Al-Qariah", 11), InfoSurah(102, "At-Takasur", 8),
+        InfoSurah(103, "Al-Asr", 3), InfoSurah(104, "Al-Humazah", 9),
+        InfoSurah(105, "Al-Fil", 5), InfoSurah(106, "Quraisy", 4),
+        InfoSurah(107, "Al-Maun", 7), InfoSurah(108, "Al-Kausar", 3),
+        InfoSurah(109, "Al-Kafirun", 6), InfoSurah(110, "An-Nasr", 3),
+        InfoSurah(111, "Al-Lahab", 5), InfoSurah(112, "Al-Ikhlas", 4),
+        InfoSurah(113, "Al-Falaq", 5), InfoSurah(114, "An-Nas", 6)
+    )
+
+    fun cari(nama: String): InfoSurah? =
+        semua.find { it.nama.equals(nama.trim(), ignoreCase = true) }
+}
