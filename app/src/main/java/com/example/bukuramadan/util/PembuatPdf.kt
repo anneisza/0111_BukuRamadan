@@ -20,7 +20,8 @@ data class LaporanData(
     val ibadah: List<List<String>>,   // 9 kolom
     val ceramah: List<List<String>>,  // 5 kolom
     val tilawah: List<List<String>>,  // 3 kolom
-    val amalan: List<List<String>>    // 3 kolom
+    val amalan: List<List<String>>,   // 3 kolom
+    val linkBukti: String = ""
 )
 
 private const val L = 595
@@ -174,6 +175,14 @@ fun buatPdfLaporan(context: Context, d: LaporanData): File {
     h.tabel(xD, lebarCD, listOf(1.2f, 1.3f, 1f), listOf("Kategori", "Amalan", "Nominal"), d.amalan)
     if (sebelahan) h.y = maxOf(h.y, bawahC)
 
+    // Satu tautan untuk guru memeriksa foto bukti
+    if (d.linkBukti.isNotBlank()) {
+        h.pastikan(50f)
+        h.judul("Foto Bukti (untuk validasi guru)")
+        h.c.drawText(d.linkBukti, M, h.y + 10, teks(8.5f, warna = Color.BLUE))
+        h.y += 18
+    }
+
     // Tanda tangan
     h.pastikan(110f)
     val x = L - M - 160
@@ -190,3 +199,5 @@ fun buatPdfLaporan(context: Context, d: LaporanData): File {
     doc.close()
     return file
 }
+
+

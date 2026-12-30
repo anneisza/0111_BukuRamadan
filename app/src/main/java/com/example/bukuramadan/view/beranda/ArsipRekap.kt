@@ -52,7 +52,8 @@ private fun keLaporanData(r: Rekap) = LaporanData(
     ibadah = emptyList(),   // sementara
     ceramah = emptyList(),  // sementara
     tilawah = emptyList(),  // sementara
-    amalan = emptyList()    // sementara
+    amalan = emptyList(),   // sementara
+    linkBukti = r.laporan.linkGaleriBukti
 )
 
 private fun simpanPdf(context: Context, uri: Uri, r: Rekap) {

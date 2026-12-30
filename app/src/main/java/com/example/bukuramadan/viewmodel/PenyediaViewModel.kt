@@ -102,7 +102,10 @@ object PenyediaViewModel {
         }
         initializer {
             val c = aplikasiBukuRamadan().container
-            BerandaViewModel(c.repositoryAuth, c.repositoryLaporan)
+            BerandaViewModel(
+                c.repositoryAuth, c.repositoryLaporan, c.repositoryPuasaSalat,
+                c.repositoryCeramah, c.repositoryTilawah, c.repositoryAmalan
+            )
         }
         initializer {
             val c = aplikasiBukuRamadan().container
