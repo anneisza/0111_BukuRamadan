@@ -54,3 +54,4 @@
 | Nama Pekerjaan | Hash Commit | Deskripsi |
 | :--- | :--- | :--- |
 | Tautan Foto Bukti di PDF | `0110284` | Menambahkan tautan (link) foto bukti ibadah langsung pada dokumen PDF laporan. |
+| Perbaikan Kerapian Kode | `42a78b6` | Melakukan pembersihan (*refactoring*) dan merapikan struktur kode aplikasi. |
