@@ -5,7 +5,6 @@ import com.example.bukuramadan.modeldata.JenisAmalan
 import com.example.bukuramadan.viewmodel.amalan.FormAmalanError
 import com.example.bukuramadan.viewmodel.amalan.FormAmalanState
 
-// Pola disamakan dengan validations/amalanValidation.js di backend
 object ValidasiAmalan {
     const val NOMINAL_MAKS_DIGIT = 10
 
@@ -21,13 +20,12 @@ object ValidasiAmalan {
         "\\b(menyapu|sapu|membersihkan|bersih|mengepel|pel|memasak|masak|mencuci|cuci|merapikan|rapi|membantu|bantu|menolong|gotong\\s*royong|takjil|mengajar|berbagi)\\b",
         RegexOption.IGNORE_CASE
     )
-    // tambahan di aplikasi untuk bug "dzikir diisi makan malam"
+
     private val POLA_MAKAN = Regex("\\b(makan|minum)\\b", RegexOption.IGNORE_CASE)
 
     fun tanggal(v: String): Int? = ValidasiUmum.tanggal(v)
 
     fun nama(jenis: String, v: String, keterangan: String = ""): Int? {
-        // backend mengabaikan nama untuk Infak, sesuai keRequest()
         val gabungan = if (jenis == JenisAmalan.INFAK) keterangan else "$v $keterangan"
         return when (jenis) {
             JenisAmalan.DZIKIR -> when {

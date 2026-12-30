@@ -85,7 +85,7 @@ class RegisterViewModel(private val repo: RepositoryAuth) : ViewModel() {
         uiState = uiState.copy(alertValidasi = false)
     }
 
-    // Dipanggil saat dialog sukses ditutup: bersihkan form
+
     fun tutupBerhasil() {
         uiState = RegisterUiState()
     }

@@ -36,11 +36,11 @@ private fun barisRekap(context: Context, r: Rekap) = listOf(
 
 private fun keLaporanData(r: Rekap) = LaporanData(
     nama = r.user?.nama.orEmpty(),
-    username = "-",   // sementara
-    periode = "-",    // sementara
-    noDok = "-",      // sementara
+    username = "-",   
+    periode = "-",    
+    noDok = "-",      
     dicetak = Tanggal.lengkap(Tanggal.hariIni()),
-    totalHari = 0,    // sementara
+    totalHari = 0,    
     ringkasan = listOf(
         "Puasa" to r.capaian.hariPuasa.toString(),
         "Salat berjamaah" to r.capaian.salatBerjamaah.toString(),
@@ -49,10 +49,10 @@ private fun keLaporanData(r: Rekap) = LaporanData(
         "Tilawah" to r.capaian.tilawah.toString(),
         "Amalan" to r.capaian.amalan.toString()
     ),
-    ibadah = emptyList(),   // sementara
-    ceramah = emptyList(),  // sementara
-    tilawah = emptyList(),  // sementara
-    amalan = emptyList(),   // sementara
+    ibadah = emptyList(),   
+    ceramah = emptyList(),  
+    tilawah = emptyList(),  
+    amalan = emptyList(),   
     linkBukti = r.laporan.linkGaleriBukti
 )
 

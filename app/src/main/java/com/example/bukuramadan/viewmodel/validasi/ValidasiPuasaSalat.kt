@@ -25,7 +25,6 @@ object ValidasiPuasaSalat {
         alasanSalat = f.wajib
             .mapNotNull { w -> alasanSalat(w)?.let { w.nama to it } }
             .toMap(),
-        // sesuaikan "sunahLain" dengan nama field di FormPuasaSalatState
         sunahLain = ValidasiTeks.cek(f.sunahLain)
     )
 }

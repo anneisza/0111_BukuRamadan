@@ -17,10 +17,10 @@ data class LaporanData(
     val dicetak: String,
     val totalHari: Int,
     val ringkasan: List<Pair<String, String>>,
-    val ibadah: List<List<String>>,   // 9 kolom
-    val ceramah: List<List<String>>,  // 5 kolom
-    val tilawah: List<List<String>>,  // 3 kolom
-    val amalan: List<List<String>>,   // 3 kolom
+    val ibadah: List<List<String>>,
+    val ceramah: List<List<String>>,
+    val tilawah: List<List<String>>,
+    val amalan: List<List<String>>,
     val linkBukti: String = ""
 )
 
@@ -159,7 +159,6 @@ fun buatPdfLaporan(context: Context, d: LaporanData): File {
         d.ceramah
     )
 
-    // C dan D bersebelahan kalau muat, kalau tidak disusun ke bawah
     val setengah = (LEBAR - 10) / 2
     val perkiraan = 50f + maxOf(d.tilawah.size, d.amalan.size, 1) * 30f
     h.pastikan(minOf(perkiraan, 100f))
@@ -175,7 +174,6 @@ fun buatPdfLaporan(context: Context, d: LaporanData): File {
     h.tabel(xD, lebarCD, listOf(1.2f, 1.3f, 1f), listOf("Kategori", "Amalan", "Nominal"), d.amalan)
     if (sebelahan) h.y = maxOf(h.y, bawahC)
 
-    // Satu tautan untuk guru memeriksa foto bukti
     if (d.linkBukti.isNotBlank()) {
         h.pastikan(50f)
         h.judul("Foto Bukti (untuk validasi guru)")
@@ -183,7 +181,6 @@ fun buatPdfLaporan(context: Context, d: LaporanData): File {
         h.y += 18
     }
 
-    // Tanda tangan
     h.pastikan(110f)
     val x = L - M - 160
     val atasTtd = h.y + 20
