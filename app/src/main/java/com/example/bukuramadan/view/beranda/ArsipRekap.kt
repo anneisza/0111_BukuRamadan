@@ -1,9 +1,6 @@
 package com.example.bukuramadan.view.beranda
 
 import android.content.Context
-import android.content.Intent
-import android.graphics.Paint
-import android.graphics.pdf.PdfDocument
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -20,7 +17,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.example.bukuramadan.R
 import com.example.bukuramadan.modeldata.Rekap
+import com.example.bukuramadan.util.LaporanData
 import com.example.bukuramadan.util.Tanggal
+import com.example.bukuramadan.util.bagikanPdf
+import com.example.bukuramadan.util.buatPdfLaporan
 
 private fun barisRekap(context: Context, r: Rekap) = listOf(
     context.getString(R.string.rekap_nama, r.user?.nama.orEmpty()),
@@ -34,25 +34,31 @@ private fun barisRekap(context: Context, r: Rekap) = listOf(
     context.getString(R.string.rekap_amalan, r.capaian.amalan)
 )
 
-private fun tulisPdf(context: Context, uri: Uri, r: Rekap) {
-    val pdf = PdfDocument()
-    try {
-        val halaman = pdf.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create())
-        val judul = Paint().apply { textSize = 20f; isFakeBoldText = true }
-        val isi = Paint().apply { textSize = 14f }
-        halaman.canvas.drawText(
-            context.getString(R.string.judul_laporan_ramadan),
-            50f,
-            60f,
-            judul
-        )
-        barisRekap(context, r).forEachIndexed { i, teks ->
-            halaman.canvas.drawText(teks, 50f, 100f + i * 24f, isi)
-        }
-        pdf.finishPage(halaman)
-        context.contentResolver.openOutputStream(uri)!!.use { pdf.writeTo(it) }
-    } finally {
-        pdf.close()
+private fun keLaporanData(r: Rekap) = LaporanData(
+    nama = r.user?.nama.orEmpty(),
+    username = "-",   // sementara
+    periode = "-",    // sementara
+    noDok = "-",      // sementara
+    dicetak = Tanggal.lengkap(Tanggal.hariIni()),
+    totalHari = 0,    // sementara
+    ringkasan = listOf(
+        "Puasa" to r.capaian.hariPuasa.toString(),
+        "Salat berjamaah" to r.capaian.salatBerjamaah.toString(),
+        "Salat sunah" to r.capaian.salatSunah.toString(),
+        "Ceramah" to r.capaian.ceramah.toString(),
+        "Tilawah" to r.capaian.tilawah.toString(),
+        "Amalan" to r.capaian.amalan.toString()
+    ),
+    ibadah = emptyList(),   // sementara
+    ceramah = emptyList(),  // sementara
+    tilawah = emptyList(),  // sementara
+    amalan = emptyList()    // sementara
+)
+
+private fun simpanPdf(context: Context, uri: Uri, r: Rekap) {
+    val file = buatPdfLaporan(context, keLaporanData(r))
+    context.contentResolver.openOutputStream(uri)!!.use { keluar ->
+        file.inputStream().use { it.copyTo(keluar) }
     }
 }
 
@@ -63,16 +69,15 @@ fun AksiRekap(
 ) {
     val context = LocalContext.current
     var tampil by remember { mutableStateOf(false) }
+    val pesanTersimpan = stringResource(R.string.msg_pdf_tersimpan)
+    val pesanGagal = stringResource(R.string.msg_pdf_gagal)
 
     val simpan = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/pdf")
     ) { uri ->
         if (uri != null) {
-            val pesan = runCatching { tulisPdf(context, uri, rekap) }
-                .fold(
-                    { context.getString(R.string.msg_pdf_tersimpan) },
-                    { context.getString(R.string.msg_pdf_gagal) }
-                )
+            val pesan = runCatching { simpanPdf(context, uri, rekap) }
+                .fold({ pesanTersimpan }, { pesanGagal })
             Toast.makeText(context, pesan, Toast.LENGTH_SHORT).show()
         }
     }
@@ -81,15 +86,10 @@ fun AksiRekap(
         { tampil = true },
         { simpan.launch("Laporan-Ramadan.pdf") },
         {
-            val judulLaporan = context.getString(R.string.judul_laporan_ramadan)
-            val isiTeks = "$judulLaporan\n" + barisRekap(context, rekap).joinToString("\n")
-            val kirim = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, isiTeks)
-            }
-            context.startActivity(
-                Intent.createChooser(kirim, context.getString(R.string.judul_bagikan_laporan))
-            )
+            runCatching { bagikanPdf(context, buatPdfLaporan(context, keLaporanData(rekap))) }
+                .onFailure {
+                    Toast.makeText(context, R.string.msg_pdf_gagal, Toast.LENGTH_SHORT).show()
+                }
         }
     )
 

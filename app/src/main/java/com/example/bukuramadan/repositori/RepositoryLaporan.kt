@@ -24,4 +24,6 @@ class RepositoryLaporan(
     private companion object {
         const val NAMA_FIELD_FOTO = "foto_bersama_orangtua"
     }
+    suspend fun getRekapMentah() = panggilApi(context) { api.rekapMentah() }
+
 }

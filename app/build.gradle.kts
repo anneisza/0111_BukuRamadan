@@ -59,6 +59,8 @@ dependencies {
     implementation(libs.coil.compose)
     implementation("androidx.compose.material:material-icons-extended")
 
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -87,4 +87,11 @@ class BerandaViewModel(
             uiState = uiState.copy(isLoading = false, error = hasil.pesanLengkap)
         }
     }
+
+    suspend fun ambilDataLaporan(): String? =
+        when (val hasil = repoLaporan.getRekapMentah()) {
+            is HasilApi.Sukses -> hasil.data.string()
+            is HasilApi.Gagal -> null
+        }
+
 }
